@@ -5,6 +5,13 @@ import { HomePage } from "./pages/HomePage"
 import { ModulePage } from "./pages/ModulePage"
 import { PrivacyPage } from "./pages/PrivacyPage"
 import { TermsPage } from "./pages/TermsPage"
+import { AboutPage } from "./pages/AboutPage"
+import { ProductsHubPage } from "./pages/ProductsHubPage"
+import { ServicesPage } from "./pages/ServicesPage"
+import { FaqPage } from "./pages/FaqPage"
+import { ContactPage } from "./pages/ContactPage"
+import { ResourcesHubPage } from "./pages/ResourcesHubPage"
+import { ResourceArticlePage } from "./pages/ResourceArticlePage"
 
 export default function App() {
   return (
@@ -13,6 +20,13 @@ export default function App() {
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
           <Route path="modules/:moduleId" element={<ModulePage />} />
+          <Route path="products" element={<ProductsHubPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="faq" element={<FaqPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="resources" element={<ResourcesHubPage />} />
+          <Route path="resources/:slug" element={<ResourceArticlePage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="terms" element={<TermsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

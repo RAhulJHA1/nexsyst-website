@@ -25,7 +25,7 @@ import {
 
 export const APP_LOGIN_URL =
   (import.meta.env.VITE_APP_LOGIN_URL as string | undefined) ??
-  "https://nexion-crm.vercel.app/login"
+  "https://app.nexsyst.in/login"
 
 export const APP_TRIAL_URL =
   (import.meta.env.VITE_APP_TRIAL_URL as string | undefined) ?? "/contact"

@@ -10,3 +10,6 @@ Allow: /
 # Official NexSyst website — https://nexsyst.in
 # Brand spellings covered: NexSyst, Nexsyst, Nex Syst, NEXSYST
 Sitemap: https://nexsyst.in/sitemap.xml
+
+# Answer-engine / LLM guidance
+# https://nexsyst.in/llms.txt

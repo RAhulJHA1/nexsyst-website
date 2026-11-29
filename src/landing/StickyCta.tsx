@@ -20,16 +20,16 @@ export function StickyCta() {
           initial={reduce ? false : { y: 48, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 24, opacity: 0 }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(168,178,193,0.14)] bg-[#192028]/95 p-3 backdrop-blur-md"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[rgba(15,28,46,0.08)] bg-white/95 p-3 shadow-[0_-12px_40px_-24px_rgba(15,28,46,0.35)] backdrop-blur-md"
         >
           <div className="section-pad mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-[#a8b2c1]">
-              <span className="font-semibold text-[#d5dbe5]">Ready to scope Nexsyst?</span> Get a
+            <p className="text-sm text-[#5c6b7a]">
+              <span className="font-semibold text-[#0f1c2e]">Ready to scope Nexsyst?</span> Get a
               quotation for your modules and users.
             </p>
             <a
               href="#pricing"
-              className="btn-teal"
+              className="btn-brand"
               onClick={(e) => {
                 e.preventDefault()
                 document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })

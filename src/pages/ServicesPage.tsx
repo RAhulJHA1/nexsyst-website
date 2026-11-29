@@ -1,51 +1,71 @@
-import { PageHero } from "../components/PageHero"
-import { WhyChooseErp } from "../components/WhyChooseErp"
-import { Pricing } from "../components/Pricing"
-import { CtaBanner } from "../components/CtaBanner"
-import { FadeItem, MotionSection } from "../components/Motion"
-
-const services = [
-  {
-    title: "Implementation & onboarding",
-    body: "Scoped rollout of CRM, PO, finance, and HR modules with role setup and approval chains.",
-  },
-  {
-    title: "Tally & accounting integration",
-    body: "Connect ledgers, vouchers, and statements so ERP operations stay reconciled with accounting.",
-  },
-  {
-    title: "Payroll & attendance go-live",
-    body: "Salary structures, statutory setup, muster alignment, and first successful payroll cycle.",
-  },
-  {
-    title: "Analytics & executive dashboards",
-    body: "KPI packs for revenue, cash, receivables, attendance, and payroll performance.",
-  },
-]
+import { Link } from "react-router-dom"
+import { ContentShell, PageHero, Prose } from "../components/ContentShell"
+import { SeoHead, breadcrumbJsonLd, orgJsonLd } from "../components/SeoHead"
+import { servicesContent } from "../data/sitePages"
+import { brand } from "../landing/data"
 
 export function ServicesPage() {
   return (
-    <>
+    <ContentShell crumbs={[{ label: "Services" }]}>
+      <SeoHead
+        title="Nexsyst Services | Implementation, training & Tally advisory"
+        description="Nexsyst services: discovery & quotation, phased implementation, training, Tally bridge advisory, and ongoing support for mid-market ERP rollouts."
+        path="/services"
+        jsonLd={[
+          orgJsonLd(),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Nexsyst ERP implementation services",
+            provider: { "@type": "Organization", name: "Nexsyst" },
+            areaServed: "IN",
+            description:
+              "Phased ERP discovery, implementation, training, and Tally advisory for mid-market teams.",
+          },
+        ]}
+      />
       <PageHero
         eyebrow="Services"
-        title="Nexsyst Services"
-        description="From implementation to integrations — get the ERP live with the workflows your teams already understand."
+        title="Implementation that starts where it hurts"
+        lead="Scoped discovery, phased pilots, training, and support — so Nexsyst goes live without a multi-year freeze."
       />
-      <MotionSection className="section-space">
-        <div className="section-pad mx-auto grid max-w-6xl gap-4 sm:grid-cols-2">
-          {services.map((s) => (
-            <FadeItem key={s.title}>
-              <article className="card-soft h-full rounded-3xl p-6">
-                <h2 className="font-display text-xl font-bold text-brand">{s.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
-              </article>
-            </FadeItem>
+      <div className="section-pad section-space">
+        <Prose>
+          <p>
+            <strong>Direct answer:</strong> Nexsyst services cover quotation scoping,
+            configuration, pilot training, optional Tally bridging, and ongoing support/AMC —
+            delivered as a phased roadmap, not a big-bang cutover.
+          </p>
+        </Prose>
+        <div className="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-2">
+          {servicesContent.map((s) => (
+            <article key={s.title} className="card-soft card-lift p-6">
+              <h2 className="text-lg font-bold text-[#0f1c2e]">{s.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#5c6b7a]">{s.body}</p>
+            </article>
           ))}
         </div>
-      </MotionSection>
-      <WhyChooseErp />
-      <Pricing />
-      <CtaBanner />
-    </>
+        <Prose>
+          <h2>Next step</h2>
+          <p>
+            Read the{" "}
+            <Link to="/resources/erp-implementation-roadmap">ERP implementation roadmap</Link>,
+            browse <Link to="/products">products</Link>, or{" "}
+            <Link to="/contact">contact sales</Link> at {brand.email}
+            {brand.phone ? (
+              <>
+                {" "}
+                / {brand.phone}
+              </>
+            ) : null}
+            .
+          </p>
+        </Prose>
+      </div>
+    </ContentShell>
   )
 }

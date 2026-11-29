@@ -2,20 +2,28 @@ import { Outlet, useLocation } from "react-router-dom"
 import { useEffect } from "react"
 
 /**
- * Thin shell. Home + module pages own their chrome; legal pages get a simple frame.
+ * Thin shell. Marketing pages own Nav/Footer via Home/Module/ContentShell.
+ * Legal pages get a minimal frame.
  */
 export function SiteLayout() {
   const { pathname, hash } = useLocation()
-  const isChromePage = pathname === "/" || pathname.startsWith("/modules/")
+  const isSelfChrome =
+    pathname === "/" ||
+    pathname.startsWith("/modules/") ||
+    pathname.startsWith("/products") ||
+    pathname.startsWith("/services") ||
+    pathname.startsWith("/about") ||
+    pathname.startsWith("/faq") ||
+    pathname.startsWith("/contact") ||
+    pathname.startsWith("/resources")
 
   useEffect(() => {
     if (hash && pathname === "/") {
       const id = hash.replace("#", "")
-      // Wait a tick for home sections to mount after cross-route navigation
       const t = window.setTimeout(() => {
         const el = document.getElementById(id)
         if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY - 72
+          const top = el.getBoundingClientRect().top + window.scrollY - 96
           window.scrollTo({ top: Math.max(0, top), behavior: "smooth" })
         }
       }, 50)
@@ -24,15 +32,15 @@ export function SiteLayout() {
     if (!hash) window.scrollTo(0, 0)
   }, [pathname, hash])
 
-  if (isChromePage) {
+  if (isSelfChrome) {
     return <Outlet />
   }
 
   return (
-    <div className="min-h-svh bg-[#0f1419] text-[#a8b2c1]">
+    <div className="min-h-svh bg-white text-[#5c6b7a]">
       <a
         href="/"
-        className="section-pad mx-auto flex max-w-6xl items-center gap-2 py-5 text-sm font-semibold text-[#4a9a8e]"
+        className="section-pad mx-auto flex max-w-6xl items-center gap-2 py-5 text-sm font-semibold text-[#0d9f6e]"
       >
         ← Back to Nexsyst
       </a>
