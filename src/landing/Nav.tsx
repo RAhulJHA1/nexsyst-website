@@ -108,10 +108,11 @@ export function Nav() {
             : "border-transparent bg-white"
         }`}
       >
-        <div className="section-pad mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4">
-          <BrandLogo />
+        <div className="section-pad mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-3 xl:gap-4">
+          <BrandLogo className="xl:hidden" compact />
+          <BrandLogo className="hidden xl:inline-flex" />
 
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
             <div className="relative">
               <button
                 type="button"
@@ -206,7 +207,7 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <a
               href={onHome ? "#pricing" : "/#pricing"}
-              className="btn-brand hidden sm:inline-flex"
+              className="btn-brand hidden md:inline-flex xl:text-base"
               onClick={(e) => {
                 e.preventDefault()
                 goHash("#pricing")
@@ -216,7 +217,7 @@ export function Nav() {
             </a>
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[rgba(15,28,46,0.12)] text-[#0f1c2e] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[rgba(15,28,46,0.12)] text-[#0f1c2e] xl:hidden"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
@@ -232,7 +233,7 @@ export function Nav() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden border-t border-[rgba(15,28,46,0.08)] bg-white lg:hidden"
+              className="overflow-hidden border-t border-[rgba(15,28,46,0.08)] bg-white xl:hidden"
               aria-label="Mobile"
             >
               <div className="section-pad flex max-h-[80vh] flex-col overflow-y-auto py-3">
