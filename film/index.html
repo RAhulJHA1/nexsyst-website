@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nexsyst film</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=block" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: #0b4a38; }
+      p, dl, dd { margin: 0; }
+      body { width: 1920px; height: 1080px; overflow: hidden; position: relative; font-family: Archivo, sans-serif; color: #fff; }
+      #lines { position: absolute; inset: -60px 0; background: repeating-linear-gradient(#0000 0 58px, rgb(255 255 255 / 0.055) 58px 60px); }
+      #path { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      #path path { fill: none; stroke-linecap: round; }
+      .sheet { position: absolute; left: 0; top: 0; font-size: 26px; transform-origin: 0 0; }
+      
+      .text { position: absolute; }
+      .lane { font-size: 38px; font-weight: 600; color: #a5dcc3; }
+      .big { font-size: 92px; line-height: 1.02; font-weight: 650; letter-spacing: -0.028em; font-stretch: 108%; text-wrap: balance; }
+      #cap { left: 130px; top: 0; height: 500px; width: 720px; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; }
+      #cap .no { font-size: 34px; color: #d5e8df; }
+      .head { left: 130px; right: 130px; top: 82px; }
+      .center { inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+      #word { width: 800px; aspect-ratio: 196/38; background: #fff; -webkit-mask: url(/nexsyst-wordmark.png) center/contain no-repeat; }
+    </style>
+  </head>
+  <body>
+    <div id="lines"></div>
+    <svg id="path"></svg>
+    <div id="sheets"></div>
+    <div id="cap" class="text"><p class="lane"></p><p class="big"></p><p class="no"></p></div>
+    <div id="sum" class="text head"><p class="big">One order, start to finish</p><p style="position: absolute; right: 0; bottom: 14px; font-size: 30px; color: #a5dcc3">Sample data</p></div>
+    <div id="pay" class="text head"><p class="big">Payroll runs the same way</p></div>
+    <div id="intro" class="text center">
+      <svg id="mark" viewBox="29 26 88 89" width="300" fill="#fff"></svg>
+      <p class="big" style="font-size: 120px; margin-top: 60px; width: 1400px">Follow one order</p>
+    </div>
+    <div id="end" class="text center">
+      <div style="display: flex; align-items: center; gap: 56px"><svg id="mark2" viewBox="29 26 88 89" width="230" fill="#fff"></svg><div id="word"></div></div>
+      <p style="font-size: 50px; font-weight: 550; margin-top: 70px">Smart Systems. Better Solutions.</p>
+      <p style="font-size: 40px; margin-top: 24px; color: #a5dcc3">nexsyst.in</p>
+    </div>
+    <script type="module" src="./film.ts"></script>
+  </body>
+</html>

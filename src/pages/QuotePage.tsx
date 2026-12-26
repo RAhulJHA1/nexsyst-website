@@ -14,7 +14,7 @@ export function QuotePage() {
       />
 
       <MotionSection className="section-space pt-10">
-        <div className="section-pad mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="wrap grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
           <FadeItem>
             <div>
               <h2 className="text-2xl font-bold text-slate-900">What happens after you submit</h2>

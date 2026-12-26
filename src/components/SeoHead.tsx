@@ -55,7 +55,7 @@ export function SeoHead({
     upsertMeta("property", "og:title", title)
     upsertMeta("property", "og:description", description)
     upsertMeta("property", "og:url", url)
-    upsertMeta("property", "og:image", `${SITE}/nexsyst-logo.png`)
+    upsertMeta("property", "og:image", `${SITE}/video/nexsyst-document-flow.jpg`)
     upsertMeta("name", "twitter:card", "summary_large_image")
     upsertMeta("name", "twitter:title", title)
     upsertMeta("name", "twitter:description", description)

@@ -34,31 +34,31 @@ export function ResourcesHubPage() {
         <p className="mx-auto mb-10 max-w-3xl text-base text-[#5c6b7a]">
           <strong className="text-[#0f1c2e]">Direct answer:</strong> Nexsyst Resources are
           educational articles for mid-market ERP buyers. Start with{" "}
-          <Link to="/resources/what-is-nexsyst" className="font-semibold text-[#0d9f6e] hover:underline">
+          <Link to="/resources/what-is-nexsyst" className="font-semibold text-[#0b7a55] hover:underline">
             What is Nexsyst?
           </Link>{" "}
           or pick a topic below.
         </p>
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
+        <div className="mx-auto grid max-w-[75rem] gap-5 md:grid-cols-2">
           {resourceArticles.map((a) => (
             <Link
               key={a.slug}
               to={`/resources/${a.slug}`}
               className="card-soft card-lift flex flex-col p-6"
             >
-              <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[#0d9f6e]">
+              <div className="flex items-center gap-3 text-sm font-semibold text-[#0b7a55]">
                 <span>{a.category}</span>
                 <span className="inline-flex items-center gap-1 font-semibold normal-case tracking-normal text-[#5c6b7a]">
                   <Clock3 className="h-3.5 w-3.5" />
                   {a.readMinutes} min read
                 </span>
               </div>
-              <h2 className="mt-3 text-xl font-extrabold text-[#0f1c2e]">{a.title}</h2>
+              <h2 className="mt-3 text-xl font-bold text-[#0f1c2e]">{a.title}</h2>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5c6b7a]">{a.description}</p>
               <p className="mt-4 line-clamp-2 text-sm text-[#0f1c2e]/80">
                 <strong>Answer:</strong> {a.answer}
               </p>
-              <span className="mt-4 text-sm font-semibold text-[#0d9f6e]">Read article →</span>
+              <span className="mt-4 text-sm font-semibold text-[#0b7a55]">Read article →</span>
             </Link>
           ))}
         </div>

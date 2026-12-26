@@ -43,6 +43,20 @@ The demo form posts to `/api/demo-request`. Locally, Vite middleware handles it 
 
 4. Deploy. Form → `POST /api/demo-request` (Vercel serverless) → email via Resend.
 
+## Re-render the film
+
+The homepage film and the document flow section share one data file, `src/landing/flow.ts`.
+After you change it, render the film again:
+
+```bash
+npm install --no-save puppeteer-core ffmpeg-static
+npm run dev                 # keep this running
+node film/render.mjs        # in a second terminal; writes public/video/
+```
+
+Preview it at [localhost:5174/film/index.html](http://localhost:5174/film/index.html).
+Set `CHROME_PATH` if Chrome is not in its default Windows location.
+
 ## Build
 
 ```bash
@@ -54,9 +68,7 @@ npm run preview
 
 Conversion-focused ERP marketing site (patterns from Zoho One / Sage / mid-market ERP):
 
-- Problem-led hero + product shell preview
-- Proof, week-in-life story, modules, comparison table, ROI
-- **Request a quotation** (`/quote`) + demo (`/contact`) paths
-- Sticky quote bar, inline quote form, pricing drivers
-- Buyer FAQ, security/trust, Privacy + Terms
+- Hero, film and interactive document flow (enquiry to invoice, attendance to payslip)
+- Modules, pricing bands, buyer FAQ, guides
+- Quotation form on the homepage and `/contact`
 - Demo/quote email via `/api/demo-request` (Resend)

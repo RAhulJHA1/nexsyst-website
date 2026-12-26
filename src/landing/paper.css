@@ -1,0 +1,49 @@
+/* One printed document. Everything is in em, so font-size sets the scale. */
+.paper {
+  position: relative;
+  width: 25em;
+  min-height: 32em;
+  padding: 1.7em 1.7em 1.5em;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #12251e;
+  border-radius: 0.25em;
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: 0 0.1em 0.2em rgb(4 32 23 / 0.18), 0 1.6em 3em -1em rgb(4 32 23 / 0.45);
+}
+.paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1em;
+  padding-bottom: 1.1em;
+  border-bottom: 0.16em solid #12251e;
+}
+.paper-name { margin: 0; font-size: 1.75em; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; font-stretch: 108%; color: #12251e; }
+.paper-no { margin: 0.4em 0 0; font-weight: 600; color: #4d6259; }
+.paper-date { white-space: nowrap; color: #4d6259; padding-top: 0.3em; }
+.paper-row { padding: 0.72em 0; border-bottom: 1px solid #d9e3de; }
+.paper-row dt { font-size: 0.86em; color: #4d6259; }
+.paper-row dd { margin: 0.1em 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 0.8em; font-weight: 600; }
+.paper mark { color: inherit; background: linear-gradient(#e4e0fb, #e4e0fb) no-repeat 0 0 / var(--sweep, 100%) 100%; padding: 0.08em 0.35em; margin-left: -0.35em; border-radius: 0.2em; }
+.paper-from { font-size: 0.82em; font-weight: 500; color: #4a3fc0; white-space: nowrap; }
+.paper-total { margin-top: auto; padding-top: 1em; display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+.paper-total strong { font-size: 1.5em; font-weight: 700; letter-spacing: -0.01em; }
+.paper-stamp {
+  position: absolute;
+  left: 1.3em;
+  bottom: 3.1em;
+  padding: 0.22em 0.6em;
+  border: 0.13em solid currentColor;
+  outline: 0.06em solid currentColor;
+  outline-offset: 0.12em;
+  border-radius: 0.2em;
+  color: #4a3fc0;
+  font-size: 1.35em;
+  font-weight: 700;
+  font-stretch: 82%;
+  transform: rotate(-6deg);
+  opacity: 0.88;
+}

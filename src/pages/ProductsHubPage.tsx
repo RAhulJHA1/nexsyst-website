@@ -38,7 +38,7 @@ export function ProductsHubPage() {
           apps sharing one login and employee directory. Mid-market teams pick the modules that fix
           Tuesday handoffs first — then grow the suite without changing systems.
         </p>
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-[75rem] gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {erpModules.map((mod) => {
             const Icon = mod.icon
             return (
@@ -55,9 +55,9 @@ export function ProductsHubPage() {
                 </span>
                 <h2 className="mt-4 flex items-center gap-2 text-lg font-bold text-[#0f1c2e]">
                   {mod.name}
-                  <ArrowUpRight className="h-4 w-4 text-[#0d9f6e] opacity-0 transition group-hover:opacity-100" />
+                  <ArrowUpRight className="h-4 w-4 text-[#0b7a55] opacity-0 transition group-hover:opacity-100" />
                 </h2>
-                <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-[#0d9f6e]">
+                <p className="mt-1 text-sm font-semibold text-[#0b7a55]">
                   {mod.short}
                 </p>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5c6b7a]">
@@ -68,17 +68,17 @@ export function ProductsHubPage() {
                     <li key={f}>• {f}</li>
                   ))}
                 </ul>
-                <span className="mt-4 text-sm font-semibold text-[#0d9f6e]">Open module →</span>
+                <span className="mt-4 text-sm font-semibold text-[#0b7a55]">Open module →</span>
               </Link>
             )
           })}
         </div>
         <p className="mx-auto mt-12 max-w-3xl text-center text-sm text-[#5c6b7a]">
           Not sure where to start? Read{" "}
-          <Link to="/resources/what-is-nexsyst" className="font-semibold text-[#0d9f6e] hover:underline">
+          <Link to="/resources/what-is-nexsyst" className="font-semibold text-[#0b7a55] hover:underline">
             What is Nexsyst?
           </Link>{" "}
-          or <Link to="/contact" className="font-semibold text-[#0d9f6e] hover:underline">request a quotation</Link>.
+          or <Link to="/contact" className="font-semibold text-[#0b7a55] hover:underline">request a quotation</Link>.
         </p>
       </div>
     </ContentShell>

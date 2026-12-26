@@ -27,7 +27,7 @@ export function ModulePage() {
   }.jpg`
 
   return (
-    <div className="min-h-svh bg-white pb-16 text-[#5c6b7a]">
+    <div className="min-h-svh bg-white max-sm:pb-16 text-[#5c6b7a]">
       <SeoHead
         title={`${mod.name} | Nexsyst ERP module`}
         description={`${mod.description} Features: ${mod.features.slice(0, 3).join(", ")}.`}
@@ -53,7 +53,7 @@ export function ModulePage() {
       <SmoothScroll />
       <Nav />
       <main>
-        <section className="relative overflow-hidden border-b border-[rgba(15,28,46,0.08)] bg-[#f4f7f9] pt-36 pb-16 sm:pt-40 sm:pb-20">
+        <section className="relative overflow-hidden border-b border-[rgba(15,28,46,0.08)] bg-[#eef4f1] pt-28 pb-16 sm:pt-32 sm:pb-20">
           <div
             className="pointer-events-none absolute inset-0 opacity-50"
             style={{
@@ -61,11 +61,11 @@ export function ModulePage() {
             }}
             aria-hidden
           />
-          <div className="section-pad relative mx-auto max-w-6xl">
+          <div className="wrap relative">
             <Reveal>
               <Link
                 to="/#modules"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0d9f6e] hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0b7a55] hover:underline"
               >
                 <ArrowLeft className="h-4 w-4" />
                 All modules
@@ -78,10 +78,10 @@ export function ModulePage() {
                   <Icon className="h-7 w-7" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0d9f6e]">
+                  <p className="text-sm font-semibold text-[#0b7a55]">
                     {mod.short}
                   </p>
-                  <h1 className="mt-1 text-[clamp(2rem,4.5vw,3.25rem)] font-extrabold tracking-tight text-[#0f1c2e]">
+                  <h1 className="mt-1 text-[clamp(2rem,4.5vw,3.25rem)] font-bold tracking-tight text-[#0f1c2e]">
                     {mod.name}
                   </h1>
                 </div>
@@ -90,8 +90,8 @@ export function ModulePage() {
                 {mod.description}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/#pricing" className="btn-brand">
-                  Get quotation
+                <Link to="/contact" className="btn-brand">
+                  Get a quotation
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link to="/#contact" className="btn-ghost-ink">
@@ -103,7 +103,7 @@ export function ModulePage() {
         </section>
 
         <section className="section-space bg-white">
-          <div className="section-pad mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <Reveal>
               <div className="overflow-hidden rounded-2xl border border-[rgba(15,28,46,0.08)] bg-white shadow-[0_30px_80px_-40px_rgba(15,28,46,0.3)]">
                 <img
@@ -117,10 +117,10 @@ export function ModulePage() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0d9f6e]">
+              <p className="text-sm font-semibold text-[#0b7a55]">
                 Capabilities
               </p>
-              <h2 className="mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-extrabold text-[#0f1c2e]">
+              <h2 className="mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-bold text-[#0f1c2e]">
                 What teams run inside {mod.name}
               </h2>
               <ul className="mt-6 space-y-3">
@@ -140,10 +140,10 @@ export function ModulePage() {
           </div>
         </section>
 
-        <section className="section-space bg-[#f4f7f9]">
-          <div className="section-pad mx-auto max-w-6xl">
+        <section className="section-space bg-[#eef4f1]">
+          <div className="wrap">
             <Reveal>
-              <h2 className="text-[clamp(1.5rem,3vw,2.1rem)] font-extrabold text-[#0f1c2e]">
+              <h2 className="text-[clamp(1.5rem,3vw,2.1rem)] font-bold text-[#0f1c2e]">
                 Why buyers add {mod.name}
               </h2>
             </Reveal>
@@ -174,18 +174,18 @@ export function ModulePage() {
         </section>
 
         <section className="section-space bg-white">
-          <div className="section-pad mx-auto max-w-6xl">
+          <div className="wrap">
             <Reveal>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0d9f6e]">
+                  <p className="text-sm font-semibold text-[#0b7a55]">
                     Related modules
                   </p>
-                  <h2 className="mt-2 text-[clamp(1.4rem,2.8vw,1.9rem)] font-extrabold text-[#0f1c2e]">
+                  <h2 className="mt-2 text-[clamp(1.4rem,2.8vw,1.9rem)] font-bold text-[#0f1c2e]">
                     Often quoted together
                   </h2>
                 </div>
-                <Link to="/#modules" className="text-sm font-semibold text-[#0d9f6e] hover:underline">
+                <Link to="/#modules" className="text-sm font-semibold text-[#0b7a55] hover:underline">
                   View all modules →
                 </Link>
               </div>

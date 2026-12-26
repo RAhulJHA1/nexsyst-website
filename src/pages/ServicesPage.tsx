@@ -41,7 +41,7 @@ export function ServicesPage() {
             delivered as a phased roadmap, not a big-bang cutover.
           </p>
         </Prose>
-        <div className="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-2">
+        <div className="mx-auto mt-10 grid max-w-[75rem] gap-4 sm:grid-cols-2">
           {servicesContent.map((s) => (
             <article key={s.title} className="card-soft card-lift p-6">
               <h2 className="text-lg font-bold text-[#0f1c2e]">{s.title}</h2>

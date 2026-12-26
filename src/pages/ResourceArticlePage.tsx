@@ -55,7 +55,7 @@ export function ResourceArticlePage() {
       <div className="section-pad section-space">
         <div className="mx-auto mb-8 flex max-w-3xl flex-wrap items-center gap-4 text-sm text-[#5c6b7a]">
           <span className="inline-flex items-center gap-1.5">
-            <Clock3 className="h-4 w-4 text-[#0d9f6e]" />
+            <Clock3 className="h-4 w-4 text-[#0b7a55]" />
             {article.readMinutes} min read
           </span>
           <span>Published {article.datePublished}</span>
@@ -99,7 +99,7 @@ export function ResourceArticlePage() {
 
         {related.length > 0 ? (
           <aside className="mx-auto mt-14 max-w-3xl">
-            <h2 className="text-lg font-extrabold text-[#0f1c2e]">Related reading</h2>
+            <h2 className="text-lg font-bold text-[#0f1c2e]">Related reading</h2>
             <div className="mt-4 grid gap-3">
               {related.map(
                 (r) =>
@@ -109,7 +109,7 @@ export function ResourceArticlePage() {
                       to={`/resources/${r.slug}`}
                       className="card-soft card-lift block p-4"
                     >
-                      <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#0d9f6e]">
+                      <span className="text-sm font-semibold text-[#0b7a55]">
                         {r.category}
                       </span>
                       <span className="mt-1 block font-bold text-[#0f1c2e]">{r.title}</span>

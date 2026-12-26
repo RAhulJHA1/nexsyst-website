@@ -6,7 +6,7 @@ import { useEffect } from "react"
  * Legal pages get a minimal frame.
  */
 export function SiteLayout() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const isSelfChrome =
     pathname === "/" ||
     pathname.startsWith("/modules/") ||
@@ -23,14 +23,14 @@ export function SiteLayout() {
       const t = window.setTimeout(() => {
         const el = document.getElementById(id)
         if (el) {
-          const top = el.getBoundingClientRect().top + window.scrollY - 96
+          const top = el.getBoundingClientRect().top + window.scrollY - 64
           window.scrollTo({ top: Math.max(0, top), behavior: "smooth" })
         }
       }, 50)
       return () => window.clearTimeout(t)
     }
     if (!hash) window.scrollTo(0, 0)
-  }, [pathname, hash])
+  }, [pathname, hash, key])
 
   if (isSelfChrome) {
     return <Outlet />
@@ -40,7 +40,7 @@ export function SiteLayout() {
     <div className="min-h-svh bg-white text-[#5c6b7a]">
       <a
         href="/"
-        className="section-pad mx-auto flex max-w-6xl items-center gap-2 py-5 text-sm font-semibold text-[#0d9f6e]"
+        className="section-pad mx-auto flex max-w-[75rem] items-center gap-2 py-5 text-sm font-semibold text-[#0b7a55]"
       >
         ← Back to Nexsyst
       </a>

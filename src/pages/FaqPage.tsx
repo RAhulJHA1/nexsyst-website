@@ -30,7 +30,7 @@ export function FaqPage() {
       <div className="section-pad section-space">
         <p className="mx-auto mb-8 max-w-3xl text-base text-[#5c6b7a]">
           <strong className="text-[#0f1c2e]">Looking for long-form guides?</strong> Visit{" "}
-          <Link to="/resources" className="font-semibold text-[#0d9f6e] hover:underline">
+          <Link to="/resources" className="font-semibold text-[#0b7a55] hover:underline">
             Resources
           </Link>{" "}
           for CRM handoffs, payroll checklists, and implementation roadmaps.
@@ -48,7 +48,7 @@ export function FaqPage() {
                 >
                   <span className="text-sm font-semibold text-[#0f1c2e] sm:text-base">{item.q}</span>
                   <ChevronDown
-                    className={`mt-0.5 h-5 w-5 shrink-0 text-[#0d9f6e] transition ${
+                    className={`mt-0.5 h-5 w-5 shrink-0 text-[#0b7a55] transition ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -74,7 +74,7 @@ export function FaqPage() {
         </div>
         <p className="mx-auto mt-10 max-w-3xl text-center text-sm">
           Still unsure?{" "}
-          <Link to="/contact" className="font-semibold text-[#0d9f6e] hover:underline">
+          <Link to="/contact" className="font-semibold text-[#0b7a55] hover:underline">
             Contact Nexsyst
           </Link>
           .

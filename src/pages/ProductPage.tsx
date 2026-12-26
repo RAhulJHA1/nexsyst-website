@@ -19,7 +19,7 @@ export function ProductPage() {
     <>
       <header className="mesh-dark relative overflow-hidden pb-16 pt-28 text-white md:pb-20 md:pt-32">
         <div className="grid-fade pointer-events-none absolute inset-0" aria-hidden />
-        <div className="section-pad relative mx-auto max-w-6xl">
+        <div className="wrap relative">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -35,7 +35,7 @@ export function ProductPage() {
             <p className="mt-6 text-sm font-semibold uppercase tracking-[0.22em] text-accent">
               {product.category} · Nexsyst product
             </p>
-            <h1 className="mt-3 max-w-3xl font-display text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold leading-[1.05] tracking-tight">
+            <h1 className="mt-3 max-w-3xl font-display text-[clamp(2rem,4.5vw,3.4rem)] font-bold leading-[1.05] tracking-tight">
               Nexsyst {product.name}
             </h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/70">{product.heroLine}</p>
@@ -67,7 +67,7 @@ export function ProductPage() {
       </header>
 
       <MotionSection id="why" className="section-pad bg-surface py-20 md:py-24" ariaLabelledBy="why-title">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[75rem]">
           <FadeItem>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-accent-deep">Why this product helps</p>
             <h2 id="why-title" className="mt-3 max-w-2xl font-display text-[clamp(1.7rem,3vw,2.4rem)] font-bold text-ink">
@@ -93,7 +93,7 @@ export function ProductPage() {
       </MotionSection>
 
       <MotionSection id="use-cases" className="section-pad bg-canvas py-20 md:py-24" ariaLabelledBy="usecases-title">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[75rem]">
           <FadeItem>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-accent-deep">Use cases</p>
             <h2 id="usecases-title" className="mt-3 max-w-2xl font-display text-[clamp(1.7rem,3vw,2.4rem)] font-bold text-ink">
@@ -119,7 +119,7 @@ export function ProductPage() {
       </MotionSection>
 
       <MotionSection id="features" className="section-pad bg-surface py-20 md:py-24" ariaLabelledBy="features-title">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[75rem]">
           <FadeItem>
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-accent-deep">Features</p>
             <h2 id="features-title" className="mt-3 max-w-2xl font-display text-[clamp(1.7rem,3vw,2.4rem)] font-bold text-ink">
@@ -147,7 +147,7 @@ export function ProductPage() {
           className="pointer-events-none absolute -right-16 top-0 h-64 w-64 rounded-full bg-accent/20 blur-3xl"
           aria-hidden
         />
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto max-w-[75rem]">
           <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Next step</p>
@@ -185,7 +185,7 @@ export function ProductPage() {
       </section>
 
       <section className="section-pad bg-surface py-16 pb-28">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[75rem]">
           <h2 className="font-display text-xl font-bold text-ink">More plant products</h2>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (

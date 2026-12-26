@@ -9,8 +9,8 @@ export function PrivacyPage() {
         description="Nexsyst privacy policy — how we handle enquiry data, quotations, and site analytics."
         path="/privacy"
       />
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0d9f6e]">Legal</p>
-      <h1 className="mt-3 text-3xl font-extrabold text-[#0f1c2e]">{privacyPolicy.title}</h1>
+      <p className="text-sm font-semibold text-[#0b7a55]">Legal</p>
+      <h1 className="mt-3 text-3xl font-bold text-[#0f1c2e]">{privacyPolicy.title}</h1>
       <p className="mt-2 text-sm text-[#5c6b7a]">Last updated {privacyPolicy.updated}</p>
       {privacyPolicy.sections.map((s) => (
         <section key={s.heading} className="mt-8">
