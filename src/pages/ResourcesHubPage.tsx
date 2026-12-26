@@ -3,6 +3,7 @@ import { Clock3 } from "lucide-react"
 import { ContentShell, PageHero } from "../components/ContentShell"
 import { SeoHead, breadcrumbJsonLd, orgJsonLd } from "../components/SeoHead"
 import { resourceArticles } from "../data/resources"
+import { userGuides } from "../data/userGuides"
 
 export function ResourcesHubPage() {
   return (
@@ -39,6 +40,21 @@ export function ResourcesHubPage() {
           </Link>{" "}
           or pick a topic below.
         </p>
+        <Link
+          to="/resources/user-guides"
+          className="group mx-auto mb-5 flex max-w-[75rem] flex-wrap items-center justify-between gap-x-10 gap-y-4 rounded-lg bg-[#0b4a38] p-6 text-[#d5e8df] sm:p-8"
+        >
+          <span className="max-w-2xl">
+            <span className="block text-2xl font-bold text-white">Already using Nexsyst?</span>
+            <span className="mt-2 block leading-relaxed">
+              Open the user guides: {userGuides.length} short PDFs with screenshots and steps, from raising a purchase order to
+              releasing payslips.
+            </span>
+          </span>
+          <span className="rounded-md bg-white px-5 py-3 font-semibold text-[#0b4a38] group-hover:bg-[#dcece4]">
+            Browse user guides
+          </span>
+        </Link>
         <div className="mx-auto grid max-w-[75rem] gap-5 md:grid-cols-2">
           {resourceArticles.map((a) => (
             <Link

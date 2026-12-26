@@ -1,7 +1,8 @@
 import { brand } from "./data"
 import { EnquiryForm } from "./EnquiryForm"
 
-export function ContactBand() {
+/** `moduleName` ticks that module in the form. */
+export function ContactBand({ moduleName }: { moduleName?: string }) {
   return (
     <section id="contact" className="contact-band" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
@@ -14,7 +15,7 @@ export function ContactBand() {
           </p>
         </div>
         <div className="contact-sheet">
-          <EnquiryForm />
+          <EnquiryForm moduleName={moduleName} />
         </div>
       </div>
     </section>

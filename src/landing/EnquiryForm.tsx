@@ -7,10 +7,10 @@ import { brand } from "./data"
 const sizes = ["Up to 25", "26 to 100", "101 to 500", "More than 500"]
 
 /** Sends to /api/demo-request. If that fails, the visitor keeps their text and gets an email link. */
-export function EnquiryForm() {
+export function EnquiryForm({ moduleName }: { moduleName?: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "ok">("idle")
   const [note, setNote] = useState("")
-  const [modules, setModules] = useState<string[]>([])
+  const [modules, setModules] = useState<string[]>(moduleName ? [moduleName] : [])
   const [form, setForm] = useState({
     name: "",
     email: "",

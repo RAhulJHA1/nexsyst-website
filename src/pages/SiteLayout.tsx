@@ -12,6 +12,7 @@ export function SiteLayout() {
     pathname.startsWith("/modules/") ||
     pathname.startsWith("/products") ||
     pathname.startsWith("/document-flow") ||
+    pathname.startsWith("/business-growth") ||
     pathname.startsWith("/services") ||
     pathname.startsWith("/about") ||
     pathname.startsWith("/faq") ||
@@ -19,7 +20,7 @@ export function SiteLayout() {
     pathname.startsWith("/resources")
 
   useEffect(() => {
-    if (hash && (pathname === "/" || pathname === "/document-flow")) {
+    if (hash) {
       const id = hash.replace("#", "")
       const t = window.setTimeout(() => {
         const el = document.getElementById(id)

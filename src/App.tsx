@@ -8,11 +8,13 @@ import { TermsPage } from "./pages/TermsPage"
 import { AboutPage } from "./pages/AboutPage"
 import { ProductsHubPage } from "./pages/ProductsHubPage"
 import { DocumentFlowPage } from "./pages/DocumentFlowPage"
+import { BusinessGrowthPage } from "./pages/BusinessGrowthPage"
 import { ServicesPage } from "./pages/ServicesPage"
 import { FaqPage } from "./pages/FaqPage"
 import { ContactPage } from "./pages/ContactPage"
 import { ResourcesHubPage } from "./pages/ResourcesHubPage"
 import { ResourceArticlePage } from "./pages/ResourceArticlePage"
+import { UserGuidesPage } from "./pages/UserGuidesPage"
 
 export default function App() {
   return (
@@ -23,11 +25,13 @@ export default function App() {
           <Route path="modules/:moduleId" element={<ModulePage />} />
           <Route path="products" element={<ProductsHubPage />} />
           <Route path="document-flow" element={<DocumentFlowPage />} />
+          <Route path="business-growth" element={<BusinessGrowthPage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="faq" element={<FaqPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="resources" element={<ResourcesHubPage />} />
+          <Route path="resources/user-guides" element={<UserGuidesPage />} />
           <Route path="resources/:slug" element={<ResourceArticlePage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="terms" element={<TermsPage />} />

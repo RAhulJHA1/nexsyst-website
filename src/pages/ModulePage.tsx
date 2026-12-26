@@ -1,29 +1,29 @@
 import { Link, Navigate, useParams } from "react-router-dom"
-import { ArrowLeft, ArrowRight, Check } from "lucide-react"
-import { erpModules } from "../data/erp"
+import { ContentShell } from "../components/ContentShell"
+import { SeoHead, breadcrumbJsonLd, faqJsonLd, orgJsonLd } from "../components/SeoHead"
 import { appShots, moduleShot } from "../data/appShots"
-import { Nav } from "../landing/Nav"
-import { Footer } from "../landing/Footer"
-import { StickyCta } from "../landing/StickyCta"
-import { SmoothScroll } from "../landing/SmoothScroll"
-import { WhatsAppFab } from "../landing/WhatsAppFab"
-import { Reveal, Stagger, StaggerItem } from "../landing/Motion"
-import { SeoHead, breadcrumbJsonLd, orgJsonLd } from "../components/SeoHead"
+import { erpModules } from "../data/erp"
+import { moduleContent } from "../data/moduleContent"
+import { ContactBand } from "../landing/ContactBand"
+import { ModuleFilm, moduleFilmSrc } from "../landing/ModuleFilm"
+import "../landing/guide.css"
+import "../landing/product.css"
 
 export function ModulePage() {
   const { moduleId } = useParams<{ moduleId: string }>()
   const mod = erpModules.find((m) => m.id === moduleId)
-  if (!mod) return <Navigate to="/#modules" replace />
+  const content = mod && moduleContent[mod.id]
+  if (!mod || !content) return <Navigate to="/products" replace />
 
   const Icon = mod.icon
-  const others = erpModules.filter((m) => m.id !== mod.id).slice(0, 3)
   const shot = appShots[moduleShot[mod.id] ?? "apps"]
+  const film = moduleFilmSrc(mod.id)
 
   return (
-    <div className="min-h-svh bg-white max-sm:pb-16 text-[#5c6b7a]">
+    <ContentShell crumbs={[{ label: "Products", to: "/products" }, { label: mod.name }]}>
       <SeoHead
-        title={`${mod.name} | Nexsyst ERP module`}
-        description={`${mod.description} Features: ${mod.features.slice(0, 3).join(", ")}.`}
+        title={`${mod.name}: ${content.headline} | Nexsyst`}
+        description={content.lead}
         path={`/modules/${mod.id}`}
         jsonLd={[
           orgJsonLd(),
@@ -32,189 +32,184 @@ export function ModulePage() {
             { name: "Products", path: "/products" },
             { name: mod.name, path: `/modules/${mod.id}` },
           ]),
+          faqJsonLd(content.faqs),
           {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: `Nexsyst ${mod.name}`,
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
-            description: mod.description,
-            offers: { "@type": "Offer", priceCurrency: "INR", availability: "https://schema.org/InStock" },
+            description: content.lead,
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: `Nexsyst ${mod.name} in 17 seconds`,
+            description: content.lead,
+            thumbnailUrl: `https://nexsyst.in${film.poster}`,
+            contentUrl: `https://nexsyst.in${film.mp4}`,
+            uploadDate: "2026-12-26",
+            duration: "PT17S",
           },
         ]}
       />
-      <SmoothScroll />
-      <Nav />
-      <main>
-        <section className="relative overflow-hidden border-b border-[rgba(15,28,46,0.08)] bg-[#eef4f1] pt-28 pb-16 sm:pt-32 sm:pb-20">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-50"
-            style={{
-              background: `radial-gradient(ellipse 55% 45% at 80% 0%, ${mod.accent}22, transparent 60%)`,
-            }}
-            aria-hidden
-          />
-          <div className="wrap relative">
-            <Reveal>
-              <Link
-                to="/#modules"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#0b7a55] hover:underline"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                All modules
-              </Link>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <span
-                  className="inline-flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg"
-                  style={{ background: mod.accent }}
-                >
-                  <Icon className="h-7 w-7" strokeWidth={1.75} />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-[#0b7a55]">
-                    {mod.short}
-                  </p>
-                  <h1 className="mt-1 text-[clamp(2rem,4.5vw,3.25rem)] font-bold tracking-tight text-[#0f1c2e]">
-                    {mod.name}
-                  </h1>
-                </div>
-              </div>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#5c6b7a] sm:text-lg">
-                {mod.description}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/contact" className="btn-brand">
-                  Get a quotation
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link to="/#contact" className="btn-ghost-ink">
-                  Talk to us
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </section>
 
-        <section className="section-space bg-white">
-          <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-            <Reveal>
-              <figure>
-                <div className="overflow-hidden rounded-lg border border-[#d3e0da]">
-                  <img
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={shot.width}
-                    height={shot.height}
-                    className="h-auto w-full"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="mt-3 text-sm">{shot.title} in Nexsyst, with sample data.</figcaption>
-              </figure>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-sm font-semibold text-[#0b7a55]">
-                Capabilities
-              </p>
-              <h2 className="mt-3 text-[clamp(1.5rem,3vw,2.1rem)] font-bold text-[#0f1c2e]">
-                What teams run inside {mod.name}
-              </h2>
-              <ul className="mt-6 space-y-3">
-                {mod.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-[15px] text-[#0f1c2e]">
-                    <span
-                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                      style={{ background: `${mod.accent}22`, color: mod.accent }}
-                    >
-                      <Check className="h-3 w-3" strokeWidth={3} />
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section-space bg-[#eef4f1]">
-          <div className="wrap">
-            <Reveal>
-              <h2 className="text-[clamp(1.5rem,3vw,2.1rem)] font-bold text-[#0f1c2e]">
-                Why buyers add {mod.name}
-              </h2>
-            </Reveal>
-            <Stagger className="mt-8 grid gap-4 md:grid-cols-3">
-              {[
-                {
-                  title: "Fits the Nexsyst shell",
-                  body: `Same login, same employee directory, same permission model — ${mod.name} appears beside the modules you already run.`,
-                },
-                {
-                  title: "Scoped commercial path",
-                  body: "Start with this module alone or bundle it in a Growth quotation. Implementation is phased around your go-live window.",
-                },
-                {
-                  title: "Handoffs stay inside one record",
-                  body: "Data entered here can feed the next team — sales to purchase, attendance to payroll, ops to Tally — without re-typing.",
-                },
-              ].map((card) => (
-                <StaggerItem key={card.title}>
-                  <article className="card-soft h-full p-6">
-                    <h3 className="text-lg font-bold text-[#0f1c2e]">{card.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#5c6b7a]">{card.body}</p>
-                  </article>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
-        </section>
-
-        <section className="section-space bg-white">
-          <div className="wrap">
-            <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="text-sm font-semibold text-[#0b7a55]">
-                    Related modules
-                  </p>
-                  <h2 className="mt-2 text-[clamp(1.4rem,2.8vw,1.9rem)] font-bold text-[#0f1c2e]">
-                    Often quoted together
-                  </h2>
-                </div>
-                <Link to="/#modules" className="text-sm font-semibold text-[#0b7a55] hover:underline">
-                  View all modules →
-                </Link>
-              </div>
-            </Reveal>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {others.map((m) => {
-                const MIcon = m.icon
-                return (
-                  <Link
-                    key={m.id}
-                    to={`/modules/${m.id}`}
-                    className="card-soft flex items-start gap-3 p-5 transition hover:border-[rgba(13,159,110,0.35)]"
-                  >
-                    <span
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-                      style={{ background: m.accent }}
-                    >
-                      <MIcon className="h-5 w-5" />
-                    </span>
-                    <span>
-                      <span className="block font-bold text-[#0f1c2e]">{m.name}</span>
-                      <span className="mt-1 block text-sm text-[#5c6b7a]">{m.short}</span>
-                    </span>
-                  </Link>
-                )
-              })}
+      <header className="product-hero">
+        <div className="wrap product-hero-grid">
+          <div>
+            <p className="product-name">
+              <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
+              {mod.name}
+            </p>
+            <h1>{content.headline}</h1>
+            <p>{content.lead}</p>
+            <div className="product-actions">
+              <a href="#contact" className="btn-brand">
+                Get a quotation
+              </a>
+              <a href="#how" className="btn-ghost-ink">
+                See how it works
+              </a>
             </div>
           </div>
-        </section>
-      </main>
-      <Footer />
-      <StickyCta />
-      <WhatsAppFab />
-    </div>
+          <ModuleFilm mod={mod} />
+        </div>
+      </header>
+
+      <section className="section-space money" aria-labelledby="money-title">
+        <div className="wrap">
+          <h2 id="money-title" className="h-section">
+            What it does for your money
+          </h2>
+          <ul className="money-list">
+            {content.money.map((m) => (
+              <li key={m.title}>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10">
+            <Link to="/business-growth">Estimate the effect with your own numbers</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section-space bg-white" aria-labelledby="change-title">
+        <div className="wrap">
+          <h2 id="change-title" className="h-section">
+            What changes in daily work
+          </h2>
+          <table className="compare">
+            <thead>
+              <tr>
+                <th scope="col">Without it</th>
+                <th scope="col">With {mod.name}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {content.changes.map((c) => (
+                <tr key={c.before}>
+                  <td data-label="Without it">{c.before}</td>
+                  <td data-label={`With ${mod.name}`}>{c.after}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="how" className="section-space scroll-mt-16 bg-[#eef4f1]" aria-labelledby="how-title">
+        <div className="wrap">
+          <h2 id="how-title" className="h-section">
+            How it works
+          </h2>
+          <ol className="steps steps-4">
+            {content.steps.map((s) => (
+              <li key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-space bg-white" aria-labelledby="features-title">
+        <div className="wrap">
+          <h2 id="features-title" className="h-section">
+            What is included
+          </h2>
+          <ul className="feature-list">
+            {content.features.map((x) => (
+              <li key={x.title}>
+                <h3>{x.title}</h3>
+                <p>{x.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="split mt-14">
+            <div>
+              <h2 className="h-section">Who gains from it</h2>
+              <dl className="role-list">
+                {content.roles.map((x) => (
+                  <div key={x.who}>
+                    <dt>{x.who}</dt>
+                    <dd>{x.gets}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <figure className="guide-shot">
+              <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" />
+              <figcaption>{shot.title} in Nexsyst, with sample data.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-space bg-[#eef4f1]" aria-labelledby="works-title">
+        <div className="wrap">
+          <h2 id="works-title" className="h-section">
+            Works well with
+          </h2>
+          <ul className="next-list">
+            {content.works.map((x) => {
+              const other = erpModules.find((m) => m.id === x.id)
+              if (!other) return null
+              const OtherIcon = other.icon
+              return (
+                <li key={x.id}>
+                  <Link to={`/modules/${x.id}`}>
+                    <OtherIcon className="h-6 w-6 shrink-0 text-[#0b7a55]" strokeWidth={1.75} aria-hidden />
+                    <span>
+                      <strong>{other.name}</strong>
+                      {x.why}
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section-space bg-white" aria-labelledby="faq-title">
+        <div className="wrap">
+          <h2 id="faq-title" className="h-section">
+            Questions about {mod.name}
+          </h2>
+          <dl className="guide-faq">
+            {content.faqs.map((x) => (
+              <div key={x.q}>
+                <dt>{x.q}</dt>
+                <dd>{x.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <ContactBand key={mod.id} moduleName={mod.name} />
+    </ContentShell>
   )
 }

@@ -4,6 +4,7 @@ import { Hero } from "../landing/Hero"
 import { Film, FILM } from "../landing/Film"
 import { DocumentFlow } from "../landing/DocumentFlow"
 import { ModulesGrid } from "../landing/ModulesGrid"
+import { GrowthBand } from "../landing/GrowthBand"
 import { Stats } from "../landing/Stats"
 import { HowItWorks } from "../landing/HowItWorks"
 import { Testimonials } from "../landing/Testimonials"
@@ -59,6 +60,7 @@ export function HomePage() {
         <Hero />
         <Film />
         <DocumentFlow />
+        <GrowthBand />
         <Stats />
         <ModulesGrid />
         <Testimonials />

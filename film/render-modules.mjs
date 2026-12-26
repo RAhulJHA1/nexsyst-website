@@ -1,7 +1,7 @@
 // Renders film/module.html to public/video/modules, one film per module. See README, "Re-render the films".
 // Usage: node film/render-modules.mjs [moduleId ...]
 import { spawn } from "node:child_process"
-import { mkdtemp, rm } from "node:fs/promises"
+import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import puppeteer from "puppeteer-core"
@@ -26,21 +26,31 @@ const bt709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc"
 async function worker() {
   const browser = await puppeteer.launch({ executablePath: chrome, headless: true })
   const page = await browser.newPage()
-  await page.setViewport({ width: 1920, height: 1080 })
   for (let id = queue.shift(); id; id = queue.shift()) {
     const dir = await mkdtemp(join(tmpdir(), "nexsyst-film-"))
     const file = (i) => join(dir, `${String(i).padStart(4, "0")}.jpg`)
     await page.goto(`${base}/film/module.html?render&id=${id}`)
     await page.waitForSelector("body[data-ready]")
     const frames = Math.round((await page.evaluate(() => window.DURATION)) * FPS)
+    let last = ""
     for (let i = 0; i < frames; i++) {
-      await page.evaluate((t) => window.seek(t), i / FPS)
-      await page.screenshot({ path: file(i), type: "jpeg", quality: 93, optimizeForSpeed: true })
+      // Most frames are holds: copy the last picture when nothing has moved.
+      const [key, jpeg] = await page.evaluate(
+        (t, prev) => {
+          const key = window.seek(t)
+          return [key, key === prev ? "" : document.querySelector("canvas").toDataURL("image/jpeg", 0.95)]
+        },
+        i / FPS,
+        last,
+      )
+      if (jpeg) await writeFile(file(i), Buffer.from(jpeg.slice(23), "base64"))
+      else await copyFile(file(i - 1), file(i))
+      last = key
     }
     await run([
       "-framerate", String(FPS), "-i", join(dir, "%04d.jpg"),
-      "-vf", "scale=1600:900:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p", ...bt709,
-      "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-movflags", "+faststart",
+      "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", ...bt709,
+      "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-movflags", "+faststart",
       join(outDir, `${id}.mp4`),
     ])
     await run(["-i", file(Math.round(POSTER_AT * FPS)), "-vf", "scale=1280:-1", "-q:v", "4", join(outDir, `${id}.jpg`)])

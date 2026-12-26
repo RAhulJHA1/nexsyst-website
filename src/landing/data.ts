@@ -62,6 +62,7 @@ export const siteNavLinks = [
   { to: "/products", label: "Products" },
   { to: "/services", label: "Services" },
   { to: "/resources", label: "Resources" },
+  { to: "/resources/user-guides", label: "User guides" },
   { to: "/about", label: "About" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },

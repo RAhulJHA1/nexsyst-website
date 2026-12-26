@@ -6,11 +6,12 @@ import { brand, siteNavLinks } from "./data"
 import { erpModules } from "../data/erp"
 
 const mainLinks = [
+  { to: "/business-growth", label: "Business growth" },
   { to: "/document-flow", label: "Document flow" },
   { to: "/#pricing", label: "Pricing" },
   { to: "/services", label: "Services" },
   { to: "/resources", label: "Resources" },
-  { to: "/about", label: "About" },
+  { to: "/resources/user-guides", label: "User guides" },
 ]
 
 export function Nav() {
@@ -48,7 +49,9 @@ export function Nav() {
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
-  const isCurrent = (to: string) => pathname === to || pathname.startsWith(`${to}/`)
+  const isCurrent = (to: string) =>
+    pathname === to ||
+    (pathname.startsWith(`${to}/`) && !mainLinks.some((l) => l.to !== to && l.to === pathname))
 
   return (
     <header className="nav" data-clear={pathname === "/" && !scrolled && !open}>
@@ -86,6 +89,9 @@ export function Nav() {
                     </Link>
                   )
                 })}
+                <Link to="/products" className="nav-all">
+                  See all products with videos
+                </Link>
               </div>
             ) : null}
           </div>
@@ -115,6 +121,7 @@ export function Nav() {
       </div>
       {open ? (
         <nav className="wrap nav-sheet" aria-label="Mobile" data-lenis-prevent>
+          <Link to="/business-growth">Business growth</Link>
           <Link to="/document-flow">Document flow</Link>
           <Link to="/#pricing">Pricing</Link>
           {siteNavLinks.map((l) => (

@@ -1,15 +1,26 @@
 import { Link } from "react-router-dom"
-import { ArrowUpRight } from "lucide-react"
 import { ContentShell, PageHero } from "../components/ContentShell"
 import { SeoHead, breadcrumbJsonLd, orgJsonLd } from "../components/SeoHead"
 import { erpModules } from "../data/erp"
+import { moduleContent } from "../data/moduleContent"
+import { ContactBand } from "../landing/ContactBand"
+import { moduleFilmSrc } from "../landing/ModuleFilm"
+import "../landing/product.css"
+
+const groups = [
+  { title: "Win and price the work", lead: "Follow every enquiry and quote from current prices.", ids: ["crm", "aicosting"] },
+  { title: "Buy, build and deliver", lead: "Check stock, approve purchases and ship on the date you promised.", ids: ["po", "mfg", "inventory"] },
+  { title: "Collect and control cash", lead: "See what is due, what is owed and what the team is spending.", ids: ["tally", "expense"] },
+  { title: "Manage and pay your people", lead: "Carry one attendance record through to the payslip.", ids: ["hr", "employee", "payroll"] },
+  { title: "Look after the workplace", lead: "Know where your assets are and who is on site.", ids: ["eam", "gatepass"] },
+]
 
 export function ProductsHubPage() {
   return (
     <ContentShell crumbs={[{ label: "Products" }]}>
       <SeoHead
-        title="Nexsyst Products | CRM, Purchase, Payroll & ERP modules"
-        description="Explore Nexsyst ERP modules — CRM, Purchase Orders, Tally Sync, HR, Payroll, Expense, Inventory, Assets, Manufacturing, and more."
+        title="Nexsyst products: 12 connected ERP modules with videos"
+        description="CRM, AI Costing, Purchase, Manufacturing, Inventory, Tally Sync, Expense, HR, People, Payroll, Assets and Gate Pass. See what each one does and how it helps your finances."
         path="/products"
         jsonLd={[
           orgJsonLd(),
@@ -21,66 +32,41 @@ export function ProductsHubPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             name: "Nexsyst Products",
-            description:
-              "Modular mid-market ERP apps for CRM, purchase, payroll, and operations.",
+            description: "Twelve connected ERP modules for mid-market companies in India.",
             url: "https://nexsyst.in/products",
           },
         ]}
       />
       <PageHero
         eyebrow="Products"
-        title="Every Nexsyst module in one place"
-        lead="Start with CRM + Purchase or HR + Payroll — then expand. Each module page covers capabilities and buying scope."
+        title="Twelve modules, one record of your business"
+        lead="Pick the job you want to fix first. Each page has a short video from the app, how the work flows and what it does for your money."
       />
-      <div className="section-pad section-space">
-        <p className="mx-auto mb-10 max-w-3xl text-base leading-relaxed text-[#5c6b7a]">
-          <strong className="text-[#0f1c2e]">Direct answer:</strong> Nexsyst products are modular ERP
-          apps sharing one login and employee directory. Mid-market teams pick the modules that fix
-          Tuesday handoffs first — then grow the suite without changing systems.
-        </p>
-        <div className="mx-auto grid max-w-[75rem] gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {erpModules.map((mod) => {
-            const Icon = mod.icon
-            return (
-              <Link
-                key={mod.id}
-                to={`/modules/${mod.id}`}
-                className="card-soft card-lift group flex flex-col p-5"
-              >
-                <span
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white"
-                  style={{ background: mod.accent }}
-                >
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h2 className="mt-4 flex items-center gap-2 text-lg font-bold text-[#0f1c2e]">
-                  {mod.name}
-                  <ArrowUpRight className="h-4 w-4 text-[#0b7a55] opacity-0 transition group-hover:opacity-100" />
-                </h2>
-                <p className="mt-1 text-sm font-semibold text-[#0b7a55]">
-                  {mod.short}
-                </p>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5c6b7a]">
-                  {mod.description}
-                </p>
-                <ul className="mt-3 space-y-1 text-xs text-[#5c6b7a]">
-                  {mod.features.slice(0, 3).map((f) => (
-                    <li key={f}>• {f}</li>
-                  ))}
-                </ul>
-                <span className="mt-4 text-sm font-semibold text-[#0b7a55]">Open module →</span>
-              </Link>
-            )
-          })}
-        </div>
-        <p className="mx-auto mt-12 max-w-3xl text-center text-sm text-[#5c6b7a]">
-          Not sure where to start? Read{" "}
-          <Link to="/resources/what-is-nexsyst" className="font-semibold text-[#0b7a55] hover:underline">
-            What is Nexsyst?
-          </Link>{" "}
-          or <Link to="/contact" className="font-semibold text-[#0b7a55] hover:underline">request a quotation</Link>.
-        </p>
+      <div className="wrap pb-20">
+        {groups.map((g) => (
+          <section key={g.title} className="hub-group">
+            <h2 className="h-section">{g.title}</h2>
+            <p>{g.lead}</p>
+            <ul className="hub-cards">
+              {g.ids.map((id) => {
+                const mod = erpModules.find((m) => m.id === id)
+                if (!mod) return null
+                return (
+                  <li key={id}>
+                    <Link to={`/modules/${id}`}>
+                      <img src={moduleFilmSrc(id).poster} alt="" width={1280} height={720} loading="lazy" />
+                      <h3>{mod.name}</h3>
+                      <p>{moduleContent[id].lead}</p>
+                      <span>Watch and explore {mod.name}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ))}
       </div>
+      <ContactBand />
     </ContentShell>
   )
 }

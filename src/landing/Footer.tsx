@@ -40,6 +40,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/business-growth" className="hover:text-white">
+                Business growth
+              </Link>
+            </li>
+            <li>
               <Link to="/document-flow" className="hover:text-white">
                 Document flow
               </Link>
@@ -52,6 +57,11 @@ export function Footer() {
             <li>
               <Link to="/resources" className="hover:text-white">
                 Resources
+              </Link>
+            </li>
+            <li>
+              <Link to="/resources/user-guides" className="hover:text-white">
+                User guides
               </Link>
             </li>
             <li>

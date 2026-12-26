@@ -43,7 +43,7 @@ The demo form posts to `/api/demo-request`. Locally, Vite middleware handles it 
 
 4. Deploy. Form → `POST /api/demo-request` (Vercel serverless) → email via Resend.
 
-## Re-render the film
+## Re-render the films
 
 The homepage film and the document flow section share one data file, `src/landing/flow.ts`.
 After you change it, render the film again:
@@ -55,7 +55,29 @@ node film/render.mjs        # in a second terminal; writes public/video/
 ```
 
 Preview it at [localhost:5174/film/index.html](http://localhost:5174/film/index.html).
-Set `CHROME_PATH` if Chrome is not in its default Windows location.
+### Module videos
+
+Each `/modules/:id` page has a 17-second film. Captions and zoom areas are in `src/data/moduleFilms.ts`;
+the app screens are in `film/screens/` (captured from the app with sample data, never with customer data).
+
+```bash
+node film/render-modules.mjs          # all twelve, into public/video/modules/
+node film/render-modules.mjs crm po   # only these
+```
+
+Preview one at `/film/module.html?id=crm`. Set `CHROME_PATH` if Chrome is not in its default Windows location.
+
+## Update the user guides
+
+The PDFs on `/resources/user-guides` are made from `guides/content.ts`. After you change the text or a screenshot:
+
+```bash
+npm run guides               # all guides
+npm run guides -- leave      # one guide, by slug
+```
+
+This writes `public/guides/*.pdf` and `src/data/userGuides.ts` (page counts, sizes and date), so commit both.
+Needs Node 22.18 or later, Chrome and an internet connection for the font. Set `CHROME_PATH` if Chrome is not in its default Windows location.
 
 ## Build
 
@@ -70,6 +92,8 @@ Conversion-focused ERP marketing site (patterns from Zoho One / Sage / mid-marke
 
 - Hero, film and interactive document flow (enquiry to invoice, attendance to payslip)
 - `/document-flow`: every document explained, with app screens (`public/product/app/`, captured with sample data)
+- `/modules/:id`: video, money, workflow, features and FAQ for each module (`src/data/moduleContent.ts`)
+- `/business-growth`: cash and cost areas with a calculator
 - Modules, pricing bands, buyer FAQ, guides
 - Quotation form on the homepage and `/contact`
 - Demo/quote email via `/api/demo-request` (Resend)

@@ -6,7 +6,7 @@ export function ModulesGrid() {
     <section id="modules" className="section-space bg-white">
       <div className="wrap">
         <h2 className="h-section">Start with two modules, add the rest later</h2>
-        <p className="lead">All twelve share one login, one employee directory and one set of permissions.</p>
+        <p className="lead">All twelve share one login and one set of permissions. Each page has a short video from the app.</p>
         <ul className="modules">
           {erpModules.map((mod) => {
             const Icon = mod.icon

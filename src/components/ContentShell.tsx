@@ -66,7 +66,7 @@ export function PageHero({
     <header className="border-b border-[rgba(15,28,46,0.06)] bg-[#eef4f1]">
       <div className="wrap py-12 sm:py-16">
         <p className="pill-brand">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl text-[clamp(1.85rem,4vw,2.85rem)] font-bold tracking-tight text-[#0f1c2e] text-balance">
+        <h1 className="mt-4 max-w-3xl text-[clamp(1.85rem,4vw,2.85rem)] font-bold leading-[1.08] tracking-tight text-[#0f1c2e] text-balance">
           {title}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5c6b7a] sm:text-lg">{lead}</p>
