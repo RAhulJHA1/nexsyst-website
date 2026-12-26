@@ -47,16 +47,43 @@
 .btn-line { border: 1.5px solid rgb(255 255 255 / 0.55); }
 .btn-line:hover { border-color: #fff; background: rgb(255 255 255 / 0.1); }
 .hero :focus-visible, .film :focus-visible, .nav[data-clear="true"] :focus-visible, .voices :focus-visible { outline-color: #fff; }
-.pile { position: relative; font-size: clamp(0.72rem, 3.1vw, 0.95rem); width: 25em; height: 35em; margin-inline: auto; }
-.pile-sheet { position: absolute; left: 0; top: 1.5em; transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.6s; transform-origin: 50% 90%; }
-.pile-sheet[data-pos="0"] { z-index: 4; transform: rotate(-2deg); }
-.pile-sheet[data-pos="1"] { z-index: 3; transform: translate(2.6em, -0.8em) rotate(5deg); }
-.pile-sheet[data-pos="2"] { z-index: 2; transform: translate(5em, -1.2em) rotate(11deg); }
-.pile-sheet[data-pos="wait"] { z-index: 1; transform: translate(5em, -1.2em) rotate(11deg); opacity: 0; }
-.pile-sheet[data-pos="gone"] { z-index: 5; transform: translate(-16em, 3em) rotate(-16deg); opacity: 0; }
+.hero-visual { min-width: 0; }
+.order { overflow: hidden; background: #fff; color: #12251e; border-radius: 0.6rem; box-shadow: 0 2.5rem 4rem -2rem rgb(4 32 23 / 0.65); }
+.order-rail { margin: 0; padding: 1.1rem 1.25rem 0; display: flex; gap: 0.3rem; list-style: none; }
+.order-rail li { flex: 1; height: 0.35rem; border-radius: 1rem; background: #d3e0da; transition: background-color 0.4s; }
+.order-rail li[data-state="done"] { background: #0b7a55; }
+.order-rail li[data-state="now"] { background: #4a3fc0; }
+.order-rail i, .order-rail span { display: none; }
+.order-docs { display: grid; min-width: 0; }
+.order-doc { grid-area: 1 / 1; min-width: 0; padding: 1.25rem; display: flex; flex-direction: column; visibility: hidden; }
+.order-doc[data-on="true"] { visibility: visible; animation: order-in 0.35s ease-out; }
+@keyframes order-in { from { opacity: 0.25; } }
+.order-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: 1.1rem; }
+.order-name { margin: 0; font-size: 1.5rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: #12251e; }
+.order-no { margin: 0.4rem 0 0; font-size: 0.95rem; color: #4d6259; }
+.order-no span { white-space: nowrap; }
+.order-status { flex: none; padding: 0.3rem 0.7rem; border-radius: 0.3rem; background: #dff0e8; color: #0b4a38; font-size: 0.9rem; font-weight: 650; }
+.order-doc dl { flex: 1; margin: 0; display: flex; flex-direction: column; }
+.order-doc dl > div { flex: 1 0 auto; min-height: 3.9rem; padding-block: 0.5rem; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid #dfe8e4; }
+.order-doc dt { font-size: 0.875rem; color: #4d6259; }
+.order-doc dd { margin: 0.1rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 0.75rem; font-weight: 600; line-height: 1.3; }
+.order-doc small { font-size: 0.875rem; font-weight: 500; color: #4a3fc0; white-space: nowrap; }
+.order-doc [data-total] dd { font-size: 1.3rem; font-weight: 700; }
+@media (min-width: 560px) {
+  .order { display: grid; grid-template-columns: 11.25rem minmax(0, 1fr); }
+  .order-rail { flex-direction: column; gap: 0; padding: 1.25rem 0.75rem; background: #eef4f1; }
+  .order-rail li, .order-rail li[data-state] { position: relative; height: auto; display: flex; align-items: center; gap: 0.65rem; padding: 0 0.6rem; border-radius: 0.35rem; background: none; font-size: 0.95rem; font-weight: 550; color: #4d6259; transition: background-color 0.3s, color 0.3s; }
+  .order-rail li[data-state="done"] { color: #0b4a38; }
+  .order-rail li[data-state="now"] { background: #0b4a38; color: #fff; font-weight: 650; }
+  .order-rail span { display: inline; white-space: nowrap; }
+  .order-rail i { flex: none; display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border: 2px solid #a9c0b6; border-radius: 50%; background: #fff; color: #fff; }
+  .order-rail svg { width: 0.7rem; height: 0.7rem; }
+  .order-rail li[data-state="done"] i { border-color: #0b7a55; background: #0b7a55; }
+  .order-rail li[data-state="now"] i { border: 0.33rem solid #fff; background: #0b4a38; }
+  .order-doc { padding: 1.5rem; }
+}
 @media (min-width: 960px) {
-  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; }
-  .pile { font-size: clamp(0.85rem, 1.28vw, 1.08rem); margin-right: 5em; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
 
 /* Film */
@@ -179,6 +206,6 @@
 @media (min-width: 640px) { .sticky-cta { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .pile-sheet, .map-node, .nav { transition: none; }
-  .flow-paper, .flow-paper .paper-stamp { animation: none; }
+  .order-rail li, .map-node, .nav { transition: none; }
+  .order-doc[data-on="true"], .flow-paper, .flow-paper .paper-stamp { animation: none; }
 }
