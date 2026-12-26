@@ -3,7 +3,7 @@ import { loadDemoMailConfig, processDemoRequest, type DemoMailInput } from "../s
 
 /**
  * Vercel serverless — secrets from project Environment Variables only.
- * Never expose RESEND_API_KEY to the browser (no VITE_ prefix).
+ * Never expose ZEPTOMAIL_TOKEN to the browser (no VITE_ prefix).
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store")

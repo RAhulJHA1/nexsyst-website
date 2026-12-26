@@ -71,7 +71,7 @@ function localDemoApi(env: Record<string, string>): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  // Empty prefix loads all env keys — including RESEND_* (not exposed to client).
+  // Empty prefix loads all env keys — including ZEPTOMAIL_* (not exposed to client).
   const env = loadEnv(mode, process.cwd(), "")
 
   return {

@@ -7,7 +7,7 @@ Standalone marketing site for the **Nexsyst ERP** platform — separate from the
 ```bash
 cd website
 npm install
-cp .env.example .env.local   # add real Resend key (never commit)
+cp .env.example .env.local   # add real ZeptoMail token (never commit)
 npm run dev
 ```
 
@@ -36,12 +36,13 @@ The demo form posts to `/api/demo-request`. Locally, Vite middleware handles it 
 
 | Name | Example | Notes |
 |------|---------|--------|
-| `RESEND_API_KEY` | `re_…` | **Server only** — never use `VITE_` |
-| `RESEND_FROM_ADDRESS` | `noreply@nexsyst.in` | Verified sender in Resend |
-| `RESEND_FROM_NAME` | `Nexsyst` | Optional |
+| `ZEPTOMAIL_TOKEN` | Send Mail token | **Server only** — never use `VITE_`. With or without the `Zoho-enczapikey` prefix |
+| `MAIL_FROM_ADDRESS` | `noreply@nexsyst.in` | On a domain verified in ZeptoMail |
+| `MAIL_FROM_NAME` | `Nexsyst` | Optional |
+| `ZEPTOMAIL_API_URL` | `https://cpaas.zoho.in/v1.1` | Optional. This India address is the default |
 | `DEMO_NOTIFY_EMAIL` | `sales@example.com,manager@example.com` | Who receives enquiries. Separate several addresses with commas. Defaults to `info@nexsyst.in` |
 
-4. Deploy. Form → `POST /api/demo-request` (Vercel serverless) → email via Resend.
+4. Deploy. Form → `POST /api/demo-request` (Vercel serverless) → email via ZeptoMail.
 
 ## Re-render the films
 
@@ -98,4 +99,4 @@ Conversion-focused ERP marketing site (patterns from Zoho One / Sage / mid-marke
 - `/business-growth`: cash and cost areas with a calculator
 - Modules, pricing bands, buyer FAQ, guides
 - Quotation form on the homepage and `/contact`
-- Demo/quote email via `/api/demo-request` (Resend)
+- Demo/quote email via `/api/demo-request` (ZeptoMail)

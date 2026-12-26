@@ -25,7 +25,7 @@ export type DemoRequestResponse = {
 
 /**
  * Same-origin Vercel serverless route (or Vite local middleware).
- * Secrets stay on the server — never call Resend from the browser.
+ * Secrets stay on the server — never call ZeptoMail from the browser.
  */
 export async function submitDemoRequest(payload: DemoRequestPayload): Promise<DemoRequestResponse> {
   const res = await fetch("/api/demo-request", {

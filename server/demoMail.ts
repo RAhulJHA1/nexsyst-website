@@ -22,7 +22,10 @@ export type DemoMailInput = {
 }
 
 export type DemoMailConfig = {
-  resendApiKey: string
+  /** ZeptoMail "Send Mail" token, with or without the "Zoho-enczapikey " prefix */
+  zeptoToken: string
+  /** ZeptoMail API base including the version. Differs by Zoho data centre. */
+  zeptoApiUrl: string
   fromAddress: string
   /** Everyone who receives a website enquiry */
   notifyEmails: string[]
@@ -137,8 +140,8 @@ export async function processDemoRequest(
     return { ok: false, status: 400, message: "A valid email address is required." }
   }
 
-  if (!config.resendApiKey || !config.fromAddress || config.notifyEmails.length === 0) {
-    console.error("Demo mail misconfigured: missing RESEND_API_KEY, RESEND_FROM_ADDRESS, or DEMO_NOTIFY_EMAIL")
+  if (!config.zeptoToken || !config.fromAddress || config.notifyEmails.length === 0) {
+    console.error("Demo mail misconfigured: missing ZEPTOMAIL_TOKEN, MAIL_FROM_ADDRESS, or DEMO_NOTIFY_EMAIL")
     return {
       ok: false,
       status: 503,
@@ -152,28 +155,27 @@ export async function processDemoRequest(
     intent === "quote"
       ? `NexSyst QUOTE request — ${name}${company ? ` (${company})` : ""}`
       : `NexSyst demo request — ${name}${company ? ` (${company})` : ""}`
-  const from = config.fromName
-    ? `${config.fromName} <${config.fromAddress}>`
-    : config.fromAddress
+  const token = config.zeptoToken.replace(/^zoho-enczapikey\s+/i, "")
 
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetch(`${config.zeptoApiUrl}/email`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${config.resendApiKey}`,
+      Authorization: `Zoho-enczapikey ${token}`,
+      Accept: "application/json",
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from,
-      to: config.notifyEmails,
-      reply_to: email,
+      from: { address: config.fromAddress, name: config.fromName || undefined },
+      to: config.notifyEmails.map((address) => ({ email_address: { address } })),
+      reply_to: [{ address: email, name }],
       subject,
-      html: buildHtml(input),
+      htmlbody: buildHtml(input),
     }),
   })
 
   if (!res.ok) {
     const detail = await res.text().catch(() => "")
-    console.error("Resend error", res.status, detail)
+    console.error("ZeptoMail error", res.status, detail)
     return {
       ok: false,
       status: 502,
@@ -201,9 +203,10 @@ function parseRecipients(value: string | undefined): string[] {
 
 export function loadDemoMailConfig(env: Record<string, string | undefined>): DemoMailConfig {
   return {
-    resendApiKey: (env.RESEND_API_KEY ?? "").trim(),
-    fromAddress: (env.RESEND_FROM_ADDRESS ?? "").trim(),
+    zeptoToken: (env.ZEPTOMAIL_TOKEN ?? "").trim(),
+    zeptoApiUrl: (env.ZEPTOMAIL_API_URL?.trim() || "https://cpaas.zoho.in/v1.1").replace(/\/+$/, ""),
+    fromAddress: (env.MAIL_FROM_ADDRESS ?? "").trim(),
     notifyEmails: parseRecipients(env.DEMO_NOTIFY_EMAIL),
-    fromName: (env.RESEND_FROM_NAME ?? "NexSyst").trim(),
+    fromName: (env.MAIL_FROM_NAME ?? "NexSyst").trim(),
   }
 }
