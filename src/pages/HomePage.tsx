@@ -58,7 +58,11 @@ export function HomePage() {
       <Nav />
       <main>
         <Hero />
-        <Film />
+        <Film>
+          <p className="film-more">
+            <Link to="/document-flow#full-process">Watch the full process in the app, screen by screen</Link>
+          </p>
+        </Film>
         <DocumentFlow />
         <GrowthBand />
         <Stats />

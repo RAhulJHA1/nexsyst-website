@@ -1,18 +1,21 @@
 /**
- * One short film per module: /film/module.html?id=crm
+ * One walkthrough per module: /film/module.html?id=crm, and ?id=process for the whole job
  * Drawn on a canvas so film/render-modules.mjs can read each frame quickly.
  * window.seek(seconds) draws one frame and returns a key that changes only when the picture does.
  */
 import { erpModules } from "../src/data/erp"
-import { moduleFilms } from "../src/data/moduleFilms"
+import { FILM_TIMES, moduleFilms } from "../src/data/moduleFilms"
 
 const id = new URLSearchParams(location.search).get("id") ?? "crm"
-const mod = erpModules.find((m) => m.id === id)!
+const mod = erpModules.find((m) => m.id === id)
+const heading = mod?.name ?? "The full process"
+const sub = mod?.short ?? "One order, from enquiry to collection"
 const scenes = moduleFilms[id]
-const TITLE = 2
-const SCENE = 4.4
+const LIST = FILM_TIMES.title // the list of steps comes in
+const TITLE = LIST + FILM_TIMES.overview // the app window comes in
+const SCENE = FILM_TIMES.scene
 const END = TITLE + scenes.length * SCENE
-const DURATION = END + 1.8
+const DURATION = END + FILM_TIMES.end
 
 const canvas = document.querySelector("canvas")!
 const g = canvas.getContext("2d", { alpha: false })!
@@ -51,7 +54,7 @@ const views = await Promise.all(
     // Centre the focus area, but never show anything beyond the edge of the screen.
     const tx = Math.min(0, Math.max(WIN.w - 1440 * k, WIN.w / 2 - (x + w / 2) * k))
     const ty = Math.min(0, Math.max(WIN.h - 810 * k, WIN.h / 2 - (y + h / 2) * k))
-    return { ...s, img: await load(`/film/screens/${s.screen}.webp`), k, tx, ty }
+    return { ...s, img: await load(`/film/tour/${s.screen}.webp`), k, tx, ty }
   }),
 )
 
@@ -64,14 +67,14 @@ const text = (str: string, x: number, y: number, size: number, weight: number, c
 }
 
 function drawScreen(v: (typeof views)[number], s: number, alpha: number) {
-  const z = ease(s, 0.7, 1.9)
+  const z = ease(s, 1.1, 2.5)
   const k = lerp(FULL, v.k, z)
   g.save()
   g.globalAlpha = alpha
   g.translate(v.tx * z, v.ty * z)
   g.scale(k, k)
   g.drawImage(v.img, 0, 0, 1440, 810)
-  const box = ease(s, 1.4, 1.9)
+  const box = ease(s, 2, 2.5)
   if (box > 0) {
     const [x, y, w, h] = v.focus
     const hole = new Path2D()
@@ -95,8 +98,10 @@ function seek(t: number) {
   const i = Math.min(scenes.length - 1, Math.max(0, Math.floor((t - TITLE) / SCENE)))
   const s = t - TITLE - i * SCENE
   const titleIn = ease(t, -0.3, 0.7)
-  const titleOut = 1 - clamp((t - TITLE + 0.6) / 0.35)
+  const titleOut = 1 - clamp((t - LIST + 0.35) / 0.35)
+  const listAlpha = ease(t, LIST, LIST + 0.5) * (1 - clamp((t - TITLE + 0.6) / 0.35))
   const capAlpha = ease(s, 0, 0.4) * (1 - close) * (i < scenes.length - 1 ? 1 - ease(s, SCENE - 0.25, SCENE) : 1)
+  const barAlpha = open * (1 - close)
   const endAlpha = ease(t, END + 0.3, END + 0.8)
 
   g.setTransform(S, 0, 0, S, 0, 0)
@@ -109,12 +114,34 @@ function seek(t: number) {
   if (titleOut > 0) {
     g.globalAlpha = titleOut
     const x = 130 + lerp(-40, 0, titleIn)
-    text(mod.name, x, 560, 160, 650, "#fff")
-    text(mod.short, x, 650, 56, 550, "#a5dcc3")
+    text(heading, x, 560, 160, 650, "#fff")
+    text(sub, x, 650, 56, 550, "#a5dcc3")
+  }
+  if (listAlpha > 0) {
+    g.globalAlpha = listAlpha
+    text(`${scenes.length} steps in this video`, 130, 200, 72, 650, "#fff")
+    const rows = Math.ceil(scenes.length / 2)
+    scenes.forEach((x, n) => {
+      const cx = n < rows ? 130 : 1010
+      const cy = 340 + (n % rows) * (rows > 5 ? 112 : 132)
+      text(String(n + 1), cx, cy, 50, 650, "#a5dcc3")
+      text(x.title, cx + 80, cy, 50, 550, "#fff")
+    })
   }
   if (capAlpha > 0) {
     g.globalAlpha = capAlpha
-    text(scenes[i].caption, 100, 134, 76, 650, "#fff")
+    text(`${i + 1}. ${scenes[i].title}`, 100, 84, 62, 650, "#fff")
+    text(scenes[i].text, 100, 140, 38, 550, "#d5e8df")
+  }
+  if (barAlpha > 0) {
+    // One bar per step: done, current, still to come.
+    const gap = 10
+    const bw = (WIN.w - gap * (scenes.length - 1)) / scenes.length
+    g.globalAlpha = barAlpha
+    for (let n = 0; n < scenes.length; n++) {
+      g.fillStyle = n <= i ? "#a5dcc3" : "rgb(255 255 255 / 0.2)"
+      g.fillRect(100 + n * (bw + gap), 166, bw, 7)
+    }
   }
   const drop = lerp(980, 0, open) + close * 980
   if (drop < 900) {
@@ -142,8 +169,8 @@ function seek(t: number) {
     text("nexsyst.in", 960, 700, 52, 550, "#a5dcc3", "center")
   }
   g.globalAlpha = 1
-  const settle = t >= TITLE && t < END - 0.1 ? Math.min(s, 1.9) : s
-  return [i, settle, open, close, titleIn, titleOut, capAlpha, endAlpha].map((n) => n.toFixed(4)).join()
+  const settle = t >= TITLE && t < END - 0.1 ? Math.min(s, 2.5) : s
+  return [i, settle, open, close, titleIn, titleOut, listAlpha, capAlpha, endAlpha].map((n) => n.toFixed(4)).join()
 }
 
 Object.assign(window, { seek, DURATION })

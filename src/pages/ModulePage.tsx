@@ -4,8 +4,9 @@ import { SeoHead, breadcrumbJsonLd, faqJsonLd, orgJsonLd } from "../components/S
 import { appShots, moduleShot } from "../data/appShots"
 import { erpModules } from "../data/erp"
 import { moduleContent } from "../data/moduleContent"
+import { filmSeconds } from "../data/moduleFilms"
 import { ContactBand } from "../landing/ContactBand"
-import { ModuleFilm, moduleFilmSrc } from "../landing/ModuleFilm"
+import { FilmSteps, ModuleFilm, moduleFilmSrc } from "../landing/ModuleFilm"
 import "../landing/guide.css"
 import "../landing/product.css"
 
@@ -44,12 +45,12 @@ export function ModulePage() {
           {
             "@context": "https://schema.org",
             "@type": "VideoObject",
-            name: `Nexsyst ${mod.name} in 17 seconds`,
+            name: `Nexsyst ${mod.name}, step by step`,
             description: content.lead,
             thumbnailUrl: `https://nexsyst.in${film.poster}`,
             contentUrl: `https://nexsyst.in${film.mp4}`,
             uploadDate: "2026-12-26",
-            duration: "PT17S",
+            duration: `PT${filmSeconds(mod.id)}S`,
           },
         ]}
       />
@@ -72,7 +73,7 @@ export function ModulePage() {
               </a>
             </div>
           </div>
-          <ModuleFilm mod={mod} />
+          <ModuleFilm id={mod.id} name={mod.name} />
         </div>
       </header>
 
@@ -132,6 +133,15 @@ export function ModulePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section-space bg-white" aria-labelledby="video-steps-title">
+        <div className="wrap">
+          <h2 id="video-steps-title" className="h-section">
+            The steps in the video
+          </h2>
+          <FilmSteps id={mod.id} />
         </div>
       </section>
 

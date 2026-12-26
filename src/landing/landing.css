@@ -63,6 +63,9 @@
 .film { background: linear-gradient(#0b4a38 62%, #fff 62%); padding-top: clamp(2.5rem, 5vw, 4rem); scroll-margin-top: 4.5rem; }
 .film h2 { margin: 0 0 1.5rem; color: #fff; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; font-weight: 650; text-wrap: balance; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #083b2d; border-radius: 0.5rem; box-shadow: 0 2.5rem 4rem -2rem rgb(4 32 23 / 0.55); }
+.film-more { margin-top: 1.5rem; font-size: 1.1rem; }
+.film-more a { font-weight: 650; color: #0b7a55; text-decoration: underline; text-underline-offset: 0.25em; }
+.film .film-more a:focus-visible { outline-color: #0b7a55; }
 
 /* Document flow */
 .flow { background: #fff; padding-block: clamp(4rem, 8vw, 7rem); scroll-margin-top: 2rem; }

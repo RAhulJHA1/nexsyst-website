@@ -1,4 +1,4 @@
-// Renders film/module.html to public/video/modules, one film per module. See README, "Re-render the films".
+// Renders film/module.html to public/video/modules, one walkthrough per module and one of the full process. See README, "Re-render the films".
 // Usage: node film/render-modules.mjs [moduleId ...]
 import { spawn } from "node:child_process"
 import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises"
@@ -10,10 +10,10 @@ import ffmpeg from "ffmpeg-static"
 const base = process.env.FILM_URL ?? "http://localhost:5174"
 const chrome = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe"
 const outDir = process.env.FILM_OUT ?? "public/video/modules"
-const all = ["crm", "po", "tally", "hr", "employee", "payroll", "expense", "inventory", "eam", "gatepass", "mfg", "aicosting"]
+const all = ["crm", "po", "tally", "hr", "employee", "payroll", "expense", "inventory", "eam", "gatepass", "mfg", "aicosting", "process"]
 const queue = process.argv.length > 2 ? process.argv.slice(2) : all
 const FPS = 25
-const POSTER_AT = 2.7
+const POSTER_AT = 10.6 // first step, zoomed in
 const WORKERS = 4
 
 const run = (args) =>
@@ -50,7 +50,7 @@ async function worker() {
     await run([
       "-framerate", String(FPS), "-i", join(dir, "%04d.jpg"),
       "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", ...bt709,
-      "-c:v", "libx264", "-preset", "medium", "-crf", "26", "-movflags", "+faststart",
+      "-c:v", "libx264", "-preset", "medium", "-crf", "28", "-movflags", "+faststart",
       join(outDir, `${id}.mp4`),
     ])
     await run(["-i", file(Math.round(POSTER_AT * FPS)), "-vf", "scale=1280:-1", "-q:v", "4", join(outDir, `${id}.jpg`)])

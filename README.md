@@ -55,13 +55,15 @@ node film/render.mjs        # in a second terminal; writes public/video/
 ```
 
 Preview it at [localhost:5174/film/index.html](http://localhost:5174/film/index.html).
+
 ### Module videos
 
-Each `/modules/:id` page has a 17-second film. Captions and zoom areas are in `src/data/moduleFilms.ts`;
-the app screens are in `film/screens/` (captured from the app with sample data, never with customer data).
+Each `/modules/:id` page has a walkthrough of a little over one minute, and `/document-flow` has one for the full process (`process`).
+Titles, explanations, timing and zoom areas are in `src/data/moduleFilms.ts`;
+the app screens are in `film/tour/` (captured from the app with sample data, never with customer data).
 
 ```bash
-node film/render-modules.mjs          # all twelve, into public/video/modules/
+node film/render-modules.mjs          # all thirteen, into public/video/modules/
 node film/render-modules.mjs crm po   # only these
 ```
 

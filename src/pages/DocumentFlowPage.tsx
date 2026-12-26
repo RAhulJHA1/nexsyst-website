@@ -2,12 +2,15 @@ import { Link } from "react-router-dom"
 import { ContentShell } from "../components/ContentShell"
 import { SeoHead, breadcrumbJsonLd, faqJsonLd, orgJsonLd } from "../components/SeoHead"
 import { appShots } from "../data/appShots"
+import { filmSeconds } from "../data/moduleFilms"
 import { flowFaqs, orderGuide, payrollGuide, teamViews } from "../data/flowGuide"
 import { ContactBand } from "../landing/ContactBand"
 import { Film } from "../landing/Film"
+import { FilmSteps, ModuleFilm, moduleFilmSrc } from "../landing/ModuleFilm"
 import { Paper } from "../landing/Paper"
 import { orderFlow, payrollFlow, type FlowDoc, type FlowTrack } from "../landing/flow"
 import "../landing/guide.css"
+import "../landing/product.css"
 
 const docOf = (track: FlowTrack, id: string): FlowDoc => {
   const doc = track.docs.find((d) => d.id === id)
@@ -29,6 +32,16 @@ export function DocumentFlowPage() {
             { name: "Document flow", path: "/document-flow" },
           ]),
           faqJsonLd(flowFaqs),
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: "Nexsyst full process, from enquiry to collection",
+            description: "One order moves through sales, stores, purchase, production and accounts in the Nexsyst app.",
+            thumbnailUrl: `https://nexsyst.in${moduleFilmSrc("process").poster}`,
+            contentUrl: `https://nexsyst.in${moduleFilmSrc("process").mp4}`,
+            uploadDate: "2026-12-26",
+            duration: `PT${filmSeconds("process")}S`,
+          },
         ]}
       />
 
@@ -51,6 +64,24 @@ export function DocumentFlowPage() {
         </div>
       </header>
       <Film />
+
+      <section id="full-process" className="section-space scroll-mt-16 bg-[#eef4f1]" aria-labelledby="process-title">
+        <div className="wrap">
+          <h2 id="process-title" className="h-section">
+            Watch the full process in the app
+          </h2>
+          <p className="lead">
+            The same order, screen by screen: from the first enquiry until the money is collected.
+          </p>
+          <div className="mt-10">
+            <ModuleFilm id="process" name="the full process" />
+          </div>
+          <FilmSteps id="process" />
+          <p className="film-more">
+            Each module also has its own video. <Link to="/products">Choose a module</Link>
+          </p>
+        </div>
+      </section>
 
       <section className="section-space bg-white" aria-labelledby="steps-title">
         <div className="wrap">

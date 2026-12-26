@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 
 /** Rendered from film/index.html. See README, "Re-render the film". */
 export const FILM = {
@@ -6,7 +6,7 @@ export const FILM = {
   poster: "/video/nexsyst-document-flow.jpg",
 }
 
-export function Film() {
+export function Film({ children }: { children?: ReactNode }) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
@@ -47,6 +47,7 @@ export function Film() {
         >
           <source src={FILM.mp4} type="video/mp4" />
         </video>
+        {children}
       </div>
     </section>
   )
