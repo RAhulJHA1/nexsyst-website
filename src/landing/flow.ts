@@ -103,8 +103,8 @@ export const orderFlow: FlowTrack = {
       lane: "Production",
       action: "The team asks for material.",
       note: "Stock is checked first. Only the shortfall goes to purchase.",
-      module: "Inventory",
-      moduleId: "inventory",
+      module: "Manufacturing",
+      moduleId: "mfg",
       fields: [
         { label: "Work order", value: "WO-3107", from: "WO-3107" },
         { label: "Material", value: "PLC and starter kit" },
@@ -141,8 +141,8 @@ export const orderFlow: FlowTrack = {
       lane: "Stores",
       action: "Stores receives the goods.",
       note: "The receipt is checked against the purchase order, so a short delivery shows up at the gate and not at month end.",
-      module: "Inventory",
-      moduleId: "inventory",
+      module: "Purchase Orders",
+      moduleId: "po",
       fields: [
         { label: "Against", value: "PO-2291", from: "PO-2291" },
         { label: "Vendor", value: "Deccan Controls", from: "PO-2291" },
@@ -159,8 +159,8 @@ export const orderFlow: FlowTrack = {
       lane: "Stores",
       action: "The finished panels ship.",
       note: "Sales can see the order has left, two days ahead of the date the customer asked for.",
-      module: "Inventory",
-      moduleId: "inventory",
+      module: "Manufacturing",
+      moduleId: "mfg",
       fields: [
         { label: "Work order", value: "WO-3107", from: "WO-3107" },
         { label: "Customer", value: customer, from: "WO-3107" },

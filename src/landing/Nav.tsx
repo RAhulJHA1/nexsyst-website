@@ -6,7 +6,7 @@ import { brand, siteNavLinks } from "./data"
 import { erpModules } from "../data/erp"
 
 const mainLinks = [
-  { to: "/#flow", label: "Document flow" },
+  { to: "/document-flow", label: "Document flow" },
   { to: "/#pricing", label: "Pricing" },
   { to: "/services", label: "Services" },
   { to: "/resources", label: "Resources" },
@@ -115,7 +115,7 @@ export function Nav() {
       </div>
       {open ? (
         <nav className="wrap nav-sheet" aria-label="Mobile" data-lenis-prevent>
-          <Link to="/#flow">Document flow</Link>
+          <Link to="/document-flow">Document flow</Link>
           <Link to="/#pricing">Pricing</Link>
           {siteNavLinks.map((l) => (
             <Link key={l.to} to={l.to}>

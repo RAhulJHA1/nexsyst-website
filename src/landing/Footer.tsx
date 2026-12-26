@@ -40,6 +40,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/document-flow" className="hover:text-white">
+                Document flow
+              </Link>
+            </li>
+            <li>
               <Link to="/services" className="hover:text-white">
                 Services
               </Link>

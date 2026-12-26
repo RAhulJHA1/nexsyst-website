@@ -160,7 +160,10 @@ export function DocumentFlow() {
             </div>
           </div>
         </div>
-        <p className="flow-sample">Sample data. Names, numbers and amounts are made up.</p>
+        <p className="flow-sample">
+          Sample data. Names, numbers and amounts are made up.{" "}
+          <Link to="/document-flow">Read every step, with screens from the app</Link>
+        </p>
       </div>
     </section>
   )

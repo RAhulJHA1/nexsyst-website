@@ -91,6 +91,7 @@
 .flow-paper { font-size: clamp(0.76rem, 3.3vw, 1rem); animation: paper-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .flow-paper .paper-stamp { animation: stamp 0.35s 0.35s cubic-bezier(0.3, 0, 0.3, 1) both; }
 .flow-sample { margin-top: 0.9rem; font-size: 0.95rem; }
+.flow-sample a { font-weight: 650; color: #0b4a38; text-decoration: underline; text-underline-offset: 0.25em; }
 @keyframes paper-in { from { transform: translateX(3rem) rotate(2deg); opacity: 0; } }
 @keyframes stamp { from { transform: rotate(-6deg) scale(1.9); opacity: 0; } }
 @media (min-width: 1000px) {

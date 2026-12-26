@@ -24,7 +24,8 @@ export type DemoMailInput = {
 export type DemoMailConfig = {
   resendApiKey: string
   fromAddress: string
-  notifyEmail: string
+  /** Everyone who receives a website enquiry */
+  notifyEmails: string[]
   fromName?: string
 }
 
@@ -90,7 +91,7 @@ function buildHtml(input: DemoMailInput): string {
       <p style="margin:8px 0 0;font-size:22px;font-weight:700;">NexSyst ${esc(intentLabel)}</p>
     </td></tr>
     <tr><td style="padding:28px;">
-      <p style="margin:0;font-size:16px;">Hello <strong>Rahul</strong>,</p>
+      <p style="margin:0;font-size:16px;">Hello,</p>
       <p style="margin:12px 0 0;font-size:15px;color:#134e4a;">A new <strong>NexSyst ${esc(intentLabel)}</strong> was submitted from the marketing website.</p>
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:20px;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;">
         ${row("Intent", intent)}
@@ -136,7 +137,7 @@ export async function processDemoRequest(
     return { ok: false, status: 400, message: "A valid email address is required." }
   }
 
-  if (!config.resendApiKey || !config.fromAddress || !config.notifyEmail) {
+  if (!config.resendApiKey || !config.fromAddress || config.notifyEmails.length === 0) {
     console.error("Demo mail misconfigured: missing RESEND_API_KEY, RESEND_FROM_ADDRESS, or DEMO_NOTIFY_EMAIL")
     return {
       ok: false,
@@ -163,7 +164,7 @@ export async function processDemoRequest(
     },
     body: JSON.stringify({
       from,
-      to: [config.notifyEmail],
+      to: config.notifyEmails,
       reply_to: email,
       subject,
       html: buildHtml(input),
@@ -190,11 +191,19 @@ export async function processDemoRequest(
   }
 }
 
+/** Reads "a@x.com, b@y.com". Falls back to the public inbox when unset, and drops entries that are not addresses. */
+function parseRecipients(value: string | undefined): string[] {
+  const entries = (value?.trim() || "info@nexsyst.in").split(/[,;]/).map((e) => e.trim()).filter(Boolean)
+  const invalid = entries.filter((e) => !isEmail(e)).length
+  if (invalid) console.error(`DEMO_NOTIFY_EMAIL: ignored ${invalid} invalid address(es)`)
+  return [...new Set(entries.filter(isEmail))]
+}
+
 export function loadDemoMailConfig(env: Record<string, string | undefined>): DemoMailConfig {
   return {
     resendApiKey: (env.RESEND_API_KEY ?? "").trim(),
     fromAddress: (env.RESEND_FROM_ADDRESS ?? "").trim(),
-    notifyEmail: (env.DEMO_NOTIFY_EMAIL ?? "info@nexsyst.in").trim(),
+    notifyEmails: parseRecipients(env.DEMO_NOTIFY_EMAIL),
     fromName: (env.RESEND_FROM_NAME ?? "NexSyst").trim(),
   }
 }

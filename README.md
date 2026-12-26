@@ -39,7 +39,7 @@ The demo form posts to `/api/demo-request`. Locally, Vite middleware handles it 
 | `RESEND_API_KEY` | `re_…` | **Server only** — never use `VITE_` |
 | `RESEND_FROM_ADDRESS` | `noreply@nexsyst.in` | Verified sender in Resend |
 | `RESEND_FROM_NAME` | `Nexsyst` | Optional |
-| `DEMO_NOTIFY_EMAIL` | `info@nexsyst.in` | Inbox for leads |
+| `DEMO_NOTIFY_EMAIL` | `sales@example.com,manager@example.com` | Who receives enquiries. Separate several addresses with commas. Defaults to `info@nexsyst.in` |
 
 4. Deploy. Form → `POST /api/demo-request` (Vercel serverless) → email via Resend.
 
@@ -69,6 +69,7 @@ npm run preview
 Conversion-focused ERP marketing site (patterns from Zoho One / Sage / mid-market ERP):
 
 - Hero, film and interactive document flow (enquiry to invoice, attendance to payslip)
+- `/document-flow`: every document explained, with app screens (`public/product/app/`, captured with sample data)
 - Modules, pricing bands, buyer FAQ, guides
 - Quotation form on the homepage and `/contact`
 - Demo/quote email via `/api/demo-request` (Resend)

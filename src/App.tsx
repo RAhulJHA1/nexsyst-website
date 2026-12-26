@@ -7,6 +7,7 @@ import { PrivacyPage } from "./pages/PrivacyPage"
 import { TermsPage } from "./pages/TermsPage"
 import { AboutPage } from "./pages/AboutPage"
 import { ProductsHubPage } from "./pages/ProductsHubPage"
+import { DocumentFlowPage } from "./pages/DocumentFlowPage"
 import { ServicesPage } from "./pages/ServicesPage"
 import { FaqPage } from "./pages/FaqPage"
 import { ContactPage } from "./pages/ContactPage"
@@ -21,6 +22,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="modules/:moduleId" element={<ModulePage />} />
           <Route path="products" element={<ProductsHubPage />} />
+          <Route path="document-flow" element={<DocumentFlowPage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="faq" element={<FaqPage />} />

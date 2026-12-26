@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { erpModules } from "../data/erp"
+import { appShots, moduleShot } from "../data/appShots"
 import { Nav } from "../landing/Nav"
 import { Footer } from "../landing/Footer"
 import { StickyCta } from "../landing/StickyCta"
@@ -16,15 +17,7 @@ export function ModulePage() {
 
   const Icon = mod.icon
   const others = erpModules.filter((m) => m.id !== mod.id).slice(0, 3)
-  const image = `/product/${
-    mod.id === "crm"
-      ? "crm-pipeline"
-      : mod.id === "po" || mod.id === "purchase"
-        ? "purchase-orders"
-        : mod.id === "payroll" || mod.id === "hr"
-          ? "payroll-run"
-          : "apps-home"
-  }.jpg`
+  const shot = appShots[moduleShot[mod.id] ?? "apps"]
 
   return (
     <div className="min-h-svh bg-white max-sm:pb-16 text-[#5c6b7a]">
@@ -105,16 +98,19 @@ export function ModulePage() {
         <section className="section-space bg-white">
           <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <Reveal>
-              <div className="overflow-hidden rounded-2xl border border-[rgba(15,28,46,0.08)] bg-white shadow-[0_30px_80px_-40px_rgba(15,28,46,0.3)]">
-                <img
-                  src={image}
-                  alt={`${mod.name} module preview`}
-                  width={1200}
-                  height={720}
-                  className="aspect-video w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
+              <figure>
+                <div className="overflow-hidden rounded-lg border border-[#d3e0da]">
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    className="h-auto w-full"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm">{shot.title} in Nexsyst, with sample data.</figcaption>
+              </figure>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="text-sm font-semibold text-[#0b7a55]">
