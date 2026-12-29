@@ -12,7 +12,7 @@
 .nav[data-clear="true"] { background: #0b4a38; color: #fff; border-color: transparent; }
 .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.5rem; }
 .nav-links { display: none; align-items: center; gap: 0.25rem; }
-.nav-links > a, .nav-links > div > button, .nav-login { white-space: nowrap; padding: 0.6rem 0.8rem; font-weight: 550; font-size: 1rem; border-radius: 0.3rem; cursor: pointer; }
+.nav-links > a, .nav-links > div > button, .nav-login { white-space: nowrap; padding: 0.6rem 0.55rem; font-weight: 550; font-size: 1rem; border-radius: 0.3rem; cursor: pointer; }
 .nav-links > a:hover, .nav-links > div > button:hover, .nav-login:hover { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
 .nav-links > a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 2px; }
 .nav-drop { position: absolute; top: 100%; left: 0; width: min(44rem, 80vw); padding: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; background: #fff; color: #083b2d; border: 1px solid #d3e0da; border-radius: 0.4rem; box-shadow: 0 1.5rem 3rem -1rem rgb(4 32 23 / 0.35); }
@@ -30,9 +30,9 @@
 .nav-sheet { max-height: calc(100svh - 4.5rem); overflow-y: auto; padding-bottom: 1.5rem; }
 .nav-sheet a { display: block; padding: 0.8rem 0; font-size: 1.1rem; font-weight: 600; border-bottom: 1px solid #e0e9e5; }
 @media (min-width: 640px) { .nav-cta { display: inline-block; } }
-@media (min-width: 1200px) { .nav-links { display: flex; } .nav-login { display: inline-block; } .nav-burger, .nav-sheet { display: none; } }
-/* The full menu needs 1300px. Below that, the guides are reached through Resources. */
-@media (max-width: 1299px) { .nav-links > a[href="/resources/user-guides"] { display: none; } }
+@media (min-width: 1280px) { .nav-links { display: flex; } .nav-login { display: inline-block; } .nav-burger, .nav-sheet { display: none; } }
+/* The full menu needs 1400px. Below that, the guides are reached through Resources. */
+@media (max-width: 1399px) { .nav-links > a[href="/resources/user-guides"] { display: none; } }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; background: #0b4a38; color: #fff; padding-top: 4.5rem; }

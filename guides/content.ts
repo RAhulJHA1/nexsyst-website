@@ -51,10 +51,19 @@ export const guides: Guide[] = [
     ],
     tasks: [
       {
+        title: "Sign in for the first time",
+        steps: [
+          "Open the email **Your NexSyst login** and select **Choose your password**. The link works once, for 7 days.",
+          "Type a new password twice, with at least 10 characters.",
+        ],
+        result: "You are signed in. Your user ID is the email address the message was sent to.",
+      },
+      {
         title: "Sign in",
         steps: [
           "Open your company's Nexsyst address in a browser.",
           "Enter your **User ID** and **Password**, then select **Sign in**.",
+          "If you have a login in more than one company, choose the company.",
           "If your company uses Microsoft accounts, select **Sign in with Microsoft** instead.",
         ],
         result: "Your main app opens. For people with CRM access, that is the CRM dashboard.",
@@ -84,7 +93,7 @@ export const guides: Guide[] = [
       },
     ],
     help: [
-      ["I forgot my password.", "Select **Forgot password?** on the sign-in page and enter your email. If no email arrives, ask your administrator to reset it."],
+      ["I forgot my password.", "Select **Forgot password?** on the sign-in page and enter your email. The link in the email works for 1 hour. If no email arrives, ask your administrator to reset it."],
       ["An app is missing.", "Your role does not include it. Ask your administrator for access."],
       ["Something is not working.", "Open **Technical Issues** in the side menu and report it there."],
     ],

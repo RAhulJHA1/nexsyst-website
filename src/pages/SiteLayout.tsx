@@ -17,6 +17,8 @@ export function SiteLayout() {
     pathname.startsWith("/about") ||
     pathname.startsWith("/faq") ||
     pathname.startsWith("/contact") ||
+    pathname.startsWith("/demo") ||
+    pathname.startsWith("/how-to-sign-in") ||
     pathname.startsWith("/resources")
 
   useEffect(() => {

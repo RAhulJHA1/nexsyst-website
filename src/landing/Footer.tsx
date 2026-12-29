@@ -65,6 +65,16 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link to="/demo" className="hover:text-white">
+                Live demo
+              </Link>
+            </li>
+            <li>
+              <Link to="/how-to-sign-in" className="hover:text-white">
+                How to sign in
+              </Link>
+            </li>
+            <li>
               <Link to="/faq" className="hover:text-white">
                 FAQ
               </Link>

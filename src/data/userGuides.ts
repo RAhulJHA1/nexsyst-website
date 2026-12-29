@@ -12,7 +12,7 @@ export type UserGuide = {
   bytes: number
 }
 
-export const guidesUpdated = "2026-12-26"
+export const guidesUpdated = "2026-12-29"
 
 export const userGuides: UserGuide[] = [
   {
@@ -25,7 +25,7 @@ export const userGuides: UserGuide[] = [
     "keywords": "login password apps home profile notifications signature start",
     "file": "/guides/01-sign-in-and-navigation.pdf",
     "pages": 2,
-    "bytes": 705423
+    "bytes": 713337
   },
   {
     "number": "02",

@@ -102,6 +102,9 @@ export function Nav() {
           ))}
         </nav>
         <div className="nav-right">
+          <Link to="/demo" className="nav-login" aria-current={isCurrent("/demo") ? "page" : undefined}>
+            Demo
+          </Link>
           <a href={brand.loginUrl} className="nav-login" target="_blank" rel="noreferrer">
             Log in
           </a>
@@ -121,6 +124,7 @@ export function Nav() {
       </div>
       {open ? (
         <nav className="wrap nav-sheet" aria-label="Mobile" data-lenis-prevent>
+          <Link to="/demo">Live demo</Link>
           <Link to="/business-growth">Business growth</Link>
           <Link to="/document-flow">Document flow</Link>
           <Link to="/#pricing">Pricing</Link>
@@ -132,6 +136,7 @@ export function Nav() {
           <a href={brand.loginUrl} target="_blank" rel="noreferrer">
             Log in
           </a>
+          <Link to="/how-to-sign-in">How to sign in</Link>
         </nav>
       ) : null}
     </header>

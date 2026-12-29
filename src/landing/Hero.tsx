@@ -74,6 +74,9 @@ export function Hero() {
               Get a quotation
               <ArrowRight className="h-4 w-4" />
             </Link>
+            <Link to="/demo" className="btn-line">
+              Try the live demo
+            </Link>
             <a href="#film" className="btn-line">
               <Play className="h-4 w-4 fill-current" />
               Watch the film

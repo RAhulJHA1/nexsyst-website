@@ -28,6 +28,8 @@ Nexsyst is a modular mid-market ERP workspace for Indian companies that need CRM
 - Services: https://nexsyst.in/services
 - Resources: https://nexsyst.in/resources
 - User guides (PDF, how to use each app): https://nexsyst.in/resources/user-guides
+- Live demo (sample company, nine roles): https://nexsyst.in/demo
+- How to sign in: https://nexsyst.in/how-to-sign-in
 - FAQ: https://nexsyst.in/faq
 - Contact: https://nexsyst.in/contact
 - Privacy: https://nexsyst.in/privacy

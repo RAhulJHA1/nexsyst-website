@@ -15,6 +15,8 @@ import { ContactPage } from "./pages/ContactPage"
 import { ResourcesHubPage } from "./pages/ResourcesHubPage"
 import { ResourceArticlePage } from "./pages/ResourceArticlePage"
 import { UserGuidesPage } from "./pages/UserGuidesPage"
+import { LiveDemoPage } from "./pages/LiveDemoPage"
+import { SignInHelpPage } from "./pages/SignInHelpPage"
 
 export default function App() {
   return (
@@ -30,6 +32,8 @@ export default function App() {
           <Route path="about" element={<AboutPage />} />
           <Route path="faq" element={<FaqPage />} />
           <Route path="contact" element={<ContactPage />} />
+          <Route path="demo" element={<LiveDemoPage />} />
+          <Route path="how-to-sign-in" element={<SignInHelpPage />} />
           <Route path="resources" element={<ResourcesHubPage />} />
           <Route path="resources/user-guides" element={<UserGuidesPage />} />
           <Route path="resources/:slug" element={<ResourceArticlePage />} />
